@@ -1,0 +1,12 @@
+{
+  "name": "apsoft-site",
+  "version": "1.0.0",
+  "description": "Site institucional da ApSoft com formulário de contato para o Telegram",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
