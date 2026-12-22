@@ -123,6 +123,18 @@
   .msg.ok{display:block;background:rgba(40,200,64,.12);border:1px solid rgba(40,200,64,.4);color:#7EE39A}
   .msg.err{display:block;background:rgba(255,95,87,.12);border:1px solid rgba(255,95,87,.4);color:#FF9A94}
 
+  .ig{display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-weight:500;font-size:.92rem;transition:color .2s}
+  .ig svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+  .ig svg .dot{fill:currentColor;stroke:none}
+  .ig:hover{color:#fff}
+  .ig-badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(45deg,#FEDA75,#FA7E1E 25%,#D62976 50%,#962FBF 75%,#4F5BD5);color:#fff}
+  .ig-badge svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+  .ig-badge svg .dot{fill:#fff;stroke:none}
+  .ig-card{display:flex;align-items:center;gap:12px;margin-top:28px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--txt)}
+  .ig-card:hover{border-color:#D62976}
+  .ig-card small{display:block;color:var(--mut);font-size:.8rem}
+  .nav-r{display:flex;align-items:center;gap:18px}
+  footer .ig-f{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
   footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:.88rem}
   footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
   footer svg{height:30px;width:auto}
@@ -170,8 +182,11 @@
       <a href="#processo">Como trabalhamos</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a href="#contato" class="btn btn-p">Solicitar orçamento</a>
-    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+    <div class="nav-r">
+      <a href="https://www.instagram.com/apsoftofc/" target="_blank" rel="noopener" class="ig" aria-label="Instagram da ApSoft (@apsoftofc)" title="@apsoftofc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" class="dot"/></svg></a>
+      <a href="#contato" class="btn btn-p">Solicitar orçamento</a>
+      <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+    </div>
   </div>
 </header>
 
@@ -324,6 +339,10 @@ projeto.<span class="f">deploy</span>(); <span class="c">// 🚀 no ar</span></p
           <li><i>✓</i>Orçamento sem compromisso</li>
           <li><i>✓</i>Seus dados ficam protegidos (LGPD)</li>
         </ul>
+        <a href="https://www.instagram.com/apsoftofc/" target="_blank" rel="noopener" class="ig-card">
+          <span class="ig-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" class="dot"/></svg></span>
+          <span><b>@apsoftofc</b><small>Siga a ApSoft no Instagram</small></span>
+        </a>
       </div>
 
       <form id="form" novalidate>
@@ -373,7 +392,10 @@ projeto.<span class="f">deploy</span>(); <span class="c">// 🚀 no ar</span></p
 <footer>
   <div class="wrap">
     <svg viewBox="0 0 360 96" aria-label="ApSoft"><rect x="4" y="4" width="88" height="88" rx="24" fill="url(#lg)"/><path d="M30 70 L48 24 L66 70" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 54 H58" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="72" cy="26" r="6" fill="#0B1020"/><text x="112" y="64" font-family="Space Grotesk,Segoe UI,Arial,sans-serif" font-size="50" font-weight="700" fill="#F5F7FF">Ap<tspan fill="url(#lg)">Soft</tspan></text></svg>
-    <span>© <span id="ano"></span> ApSoft · Criação de Software. Todos os direitos reservados.</span>
+    <div class="ig-f">
+      <a href="https://www.instagram.com/apsoftofc/" target="_blank" rel="noopener" class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" class="dot"/></svg>@apsoftofc</a>
+      <span>© <span id="ano"></span> ApSoft · Criação de Software. Todos os direitos reservados.</span>
+    </div>
   </div>
 </footer>
 
