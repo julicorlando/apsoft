@@ -321,6 +321,20 @@
   .pj-link:hover{text-decoration:underline}
   .pj-link.off{color:var(--mut);font-weight:500}
 
+  .sites-head{text-align:center;margin:72px auto 28px;max-width:600px}
+  .sites-head h3{font-size:1.6rem;margin-bottom:8px}
+  .sites-head p{color:var(--mut)}
+  .sites{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .site{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,border-color .3s}
+  .site:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.6)}
+  .site-logo{display:grid;place-items:center;aspect-ratio:2/1;border-bottom:1px solid var(--line)}
+  .site-logo img{width:100%;height:100%;object-fit:contain}
+  .site-body{display:flex;flex-direction:column;gap:3px;padding:16px 18px}
+  .site-body b{font-family:'Space Grotesk',system-ui,sans-serif;font-size:1.08rem}
+  .site-body small{color:var(--mut);font-size:.82rem}
+  .site-body em{font-style:normal;color:var(--a2);font-size:.82rem;font-weight:600;margin-top:8px;display:inline-flex;align-items:center;gap:5px}
+  .site-body em svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
   /* Processo */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:st}
   .st{position:relative;padding:28px 22px;border-left:2px solid var(--line)}
@@ -396,7 +410,7 @@
     .hero .wrap,#contato .box,.reg{grid-template-columns:1fr}
     .code{display:none}
     .serv,.steps{grid-template-columns:1fr 1fr}
-    .port{grid-template-columns:1fr 1fr}
+    .port,.sites{grid-template-columns:1fr 1fr}
     #contato .box{padding:36px 26px}
   }
   @media (max-width:720px){
@@ -406,6 +420,7 @@
     .burger{display:block}
     .nav .btn-p{display:none}
     .serv,.steps,.port,form{grid-template-columns:1fr}
+    .sites{grid-template-columns:1fr 1fr;gap:12px}
     .stats{gap:24px}
     section{padding:72px 0}
   }
@@ -453,7 +468,7 @@
         <a href="#portfolio" class="btn btn-o">Ver portfólio</a>
       </div>
       <div class="stats">
-        <div><strong class="grad-txt">7+</strong><span>produtos lançados</span></div>
+        <div><strong class="grad-txt">10+</strong><span>projetos entregues</span></div>
         <div><strong class="grad-txt">100%</strong><span>código sob medida</span></div>
         <div><strong class="grad-txt">24/7</strong><span>sistemas em nuvem</span></div>
       </div>
@@ -603,6 +618,28 @@ projeto.<span class="f">deploy</span>(); <span class="c">// 🚀 no ar</span></p
           <span class="pj-link off">Em desenvolvimento</span>
         </div>
       </article>
+    </div>
+    <div class="sites-head reveal">
+      <h3>Sites que desenvolvemos</h3>
+      <p>Sites profissionais criados para empresas de Carpina, Pernambuco e de outras regiões.</p>
+    </div>
+    <div class="sites">
+      <a class="site reveal" href="https://preditivasaude.com.br/" target="_blank" rel="noopener">
+        <span class="site-logo" style="background:#EBEFF0"><img src="img/logo-preditiva.webp" alt="Logo da Preditiva Saúde" width="600" height="300" loading="lazy" decoding="async"></span>
+        <span class="site-body"><b>Preditiva Saúde</b><small>Clínica multiespecialidades · Carpina</small><em>preditivasaude.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></em></span>
+      </a>
+      <a class="site reveal" href="https://picosdenoronha.com.br/" target="_blank" rel="noopener">
+        <span class="site-logo" style="background:#0F172A"><img src="img/logo-picos.webp" alt="Logo da Picos de Noronha Turismo" width="600" height="300" loading="lazy" decoding="async"></span>
+        <span class="site-body"><b>Picos de Noronha</b><small>Agência de turismo · Fernando de Noronha</small><em>picosdenoronha.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></em></span>
+      </a>
+      <a class="site reveal" href="https://viqtodesigner.com.br/" target="_blank" rel="noopener">
+        <span class="site-logo" style="background:#050505"><img src="img/logo-viqto.webp" alt="Logo da Viqto Designer" width="600" height="300" loading="lazy" decoding="async"></span>
+        <span class="site-body"><b>Viqto Designer</b><small>Design estratégico e branding</small><em>viqtodesigner.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></em></span>
+      </a>
+      <a class="site reveal" href="https://rmlocacoespe.com.br/" target="_blank" rel="noopener">
+        <span class="site-logo" style="background:linear-gradient(180deg,#2B2F32,#101417)"><img src="img/logo-rm.webp" alt="Logo da RM Locações" width="600" height="228" loading="lazy" decoding="async"></span>
+        <span class="site-body"><b>RM Locações</b><small>Locação de motos · Pernambuco</small><em>rmlocacoespe.com.br <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></em></span>
+      </a>
     </div>
   </div>
 </section>
