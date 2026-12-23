@@ -1,0 +1,14 @@
+{% csrf_token %}
+{% if form.non_field_errors %}<div class="aviso error full">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+{% for field in form %}
+  {% if field.name == "site" %}{{ field }}
+  {% elif field.name == "consentimento" or field.name == "pcd" %}
+    <label class="lgpd full">{{ field }} {{ field.label }}</label>{% if field.errors %}<small class="erro full">{{ field.errors|join:" " }}</small>{% endif %}
+  {% else %}
+    <div class="fg{% if field.name in 'resumo mensagem curriculo tecnologias' %} full{% endif %}">
+      <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+      {{ field }}
+      {% if field.errors %}<small class="erro">{{ field.errors|join:" " }}</small>{% endif %}
+    </div>
+  {% endif %}
+{% endfor %}

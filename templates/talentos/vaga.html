@@ -1,0 +1,38 @@
+{% extends "site/base.html" %}
+{% block title %}{{ v.titulo }} · Vaga na ApSoft{% endblock %}
+{% block descricao %}{{ v.resumo }}{% endblock %}
+{% block head_extra %}{% if aberta %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"JobPosting","title":"{{ v.titulo|escapejs }}","description":"{{ v.descricao|linebreaksbr|escapejs }}","datePosted":"{{ v.criada_em|date:'Y-m-d' }}","employmentType":"{% if v.contratacao == 'clt' %}FULL_TIME{% elif v.contratacao == 'estagio' %}INTERN{% else %}CONTRACTOR{% endif %}","hiringOrganization":{"@type":"Organization","name":"ApSoft","sameAs":"{{ SITE_URL }}"},{% if v.modalidade == 'remoto' %}"jobLocationType":"TELECOMMUTE","applicantLocationRequirements":{"@type":"Country","name":"Brasil"}{% else %}"jobLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"{{ v.local|escapejs }}","addressRegion":"PE","addressCountry":"BR"}}{% endif %}}
+</script>{% endif %}{% endblock %}
+{% block content %}
+<section class="doc">
+  <div class="wrap doc-wrap">
+    <p><a href="{% url 'talentos:vagas' %}" class="voltar">← Todas as vagas</a></p>
+    {% for m in messages %}<div class="aviso {{ m.tags }}" id="enviado">{{ m }}</div>{% endfor %}
+    <div class="doc-topo">
+      <div>
+        <small class="kick">{{ v.get_area_display }}</small>
+        <h1>{{ v.titulo }}</h1>
+        <div class="chips"><span>{{ v.get_modalidade_display }}</span><span>{{ v.get_contratacao_display }}</span>{% if v.nivel %}<span>{{ v.get_nivel_display }}</span>{% endif %}{% if v.local %}<span>{{ v.local }}</span>{% endif %}{% if v.faixa_salarial %}<span>{{ v.faixa_salarial }}</span>{% endif %}{% if v.pcd %}<span>Vaga afirmativa PcD</span>{% endif %}</div>
+      </div>
+      {% if not aberta %}<div class="doc-status st-recusado">Vaga {{ v.get_status_display|lower }}</div>{% endif %}
+    </div>
+    <div class="doc-card"><h2>Sobre a vaga</h2><div class="doc-texto">{{ v.descricao|linebreaks }}</div></div>
+    <div class="doc-grid">
+      <div class="doc-card"><h2>Requisitos</h2><ul class="lista">{% for r in v.lista_requisitos %}<li>{{ r }}</li>{% endfor %}</ul></div>
+      {% if v.lista_diferenciais %}<div class="doc-card"><h2>Diferenciais</h2><ul class="lista">{% for r in v.lista_diferenciais %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endif %}
+    </div>
+    {% if v.lista_beneficios %}<div class="doc-card" style="margin-top:16px"><h2>Benefícios</h2><ul class="lista">{% for r in v.lista_beneficios %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if aberta %}
+    <div class="doc-card aceite" id="candidatar">
+      <h2>Candidatar-se</h2>
+      <p>Se você já tem cadastro com este e-mail, seus dados serão atualizados.</p>
+      <form method="post" enctype="multipart/form-data" class="aceite-form" novalidate>
+        {% include "talentos/_form.html" %}
+        <button class="btn btn-p full" type="submit">Enviar candidatura →</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

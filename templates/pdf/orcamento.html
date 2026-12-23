@@ -1,0 +1,46 @@
+{% extends "pdf/_base.html" %}
+{% block doc_id %}Proposta comercial<strong>{{ orc.numero }}</strong>Emitida em {{ orc.criado_em|date:"d/m/Y" }} · válida até {{ orc.validade|date:"d/m/Y" }}{% endblock %}
+{% block corpo %}
+<h1>{{ orc.titulo }}</h1>
+<p class="muted">Para: <b>{{ orc.destinatario_empresa }}</b>{% if orc.destinatario_nome and orc.destinatario_nome != orc.destinatario_empresa %} · A/C {{ orc.destinatario_nome }}{% endif %}</p>
+
+{% if orc.apresentacao %}<h2>Escopo</h2>{{ orc.apresentacao|linebreaks }}{% endif %}
+
+<h2>Investimento</h2>
+<table>
+  <thead><tr><th>Item</th><th class="n">Qtd.</th><th class="n">Valor unit.</th><th class="n">Total</th></tr></thead>
+  <tbody>
+  {% for i in itens %}{% if not i.recorrente %}
+    <tr><td><b>{{ i.descricao }}</b>{% if i.detalhes %}<small>{{ i.detalhes|linebreaksbr }}</small>{% endif %}</td>
+        <td class="n">{{ i.quantidade|floatformat:"-2" }}</td><td class="n">{{ i.unitario_fmt }}</td><td class="n">{{ i.total_fmt }}</td></tr>
+  {% endif %}{% endfor %}
+  </tbody>
+</table>
+{% if orc.total_unico or orc.desconto %}
+<div class="total">{% if orc.desconto %}Desconto: − R$ {{ orc.desconto|floatformat:2 }} &nbsp;·&nbsp; {% endif %}Valor único <strong>{{ orc.total_unico_fmt }}</strong></div>
+{% endif %}
+
+{% if orc.total_mensal %}
+<h2>Mensalidades</h2>
+<table><tbody>
+  {% for i in itens %}{% if i.recorrente %}
+    <tr><td><b>{{ i.descricao }}</b>{% if i.detalhes %}<small>{{ i.detalhes|linebreaksbr }}</small>{% endif %}</td>
+        <td class="n">{{ i.quantidade|floatformat:"-2" }}</td><td class="n">{{ i.unitario_fmt }}</td><td class="n">{{ i.total_fmt }}/mês</td></tr>
+  {% endif %}{% endfor %}
+</tbody></table>
+<div class="total">Total mensal <strong>{{ orc.total_mensal_fmt }}</strong></div>
+{% endif %}
+
+<div class="grid2">
+  {% if orc.prazo_entrega %}<div><h2>Prazo</h2><div class="caixa">{{ orc.prazo_entrega }}</div></div>{% endif %}
+  {% if orc.condicoes %}<div><h2>Condições</h2><div class="caixa">{{ orc.condicoes|linebreaksbr }}</div></div>{% endif %}
+</div>
+{% if orc.observacoes %}<h2>Observações</h2>{{ orc.observacoes|linebreaks }}{% endif %}
+{% if empresa.chave_pix or empresa.dados_bancarios %}<h2>Pagamento</h2><p>{% if empresa.chave_pix %}PIX: <b>{{ empresa.chave_pix }}</b><br>{% endif %}{{ empresa.dados_bancarios|linebreaksbr }}</p>{% endif %}
+
+{% if orc.status == 'aprovado' %}
+<div class="assin">✔ Aprovado eletronicamente por <b>{{ orc.aceite_nome }}</b> (CPF/CNPJ {{ orc.aceite_documento }}) em {{ orc.respondido_em|date:"d/m/Y H:i" }} · IP {{ orc.aceite_ip }}</div>
+{% else %}
+<p class="muted" style="margin-top:22px">Para aprovar online, acesse: <b>{{ orc.link_publico }}</b></p>
+{% endif %}
+{% endblock %}

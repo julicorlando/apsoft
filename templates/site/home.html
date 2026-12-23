@@ -1,0 +1,199 @@
+{% extends "site/base.html" %}
+{% block head_extra %}<script type="application/ld+json">{{ ld_json|safe }}</script>{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="tag"><b>●</b> Criação de software sob medida</span>
+      <h1>Transformamos ideias em <span class="grad-txt">software que funciona</span>.</h1>
+      <p>A ApSoft desenvolve sistemas web, sites, aplicativos e plataformas SaaS para empresas de Pernambuco que querem automatizar processos, vender mais e crescer com tecnologia própria.</p>
+      <div class="cta">
+        <a href="#contato" class="btn btn-p">Quero meu projeto →</a>
+        <a href="#portfolio" class="btn btn-o">Ver portfólio</a>
+      </div>
+      <div class="stats">
+        <div><strong class="grad-txt">{{ total_projetos }}+</strong><span>projetos entregues</span></div>
+        <div><strong class="grad-txt">100%</strong><span>código sob medida</span></div>
+        <div><strong class="grad-txt">24/7</strong><span>sistemas em nuvem</span></div>
+      </div>
+    </div>
+    <div class="code reveal" aria-hidden="true">
+      <div class="dots"><i></i><i></i><i></i></div>
+<pre><span class="c">// seu negócio, rodando no automático</span>
+<span class="k">const</span> projeto = <span class="k">await</span> <span class="f">ApSoft</span>.<span class="f">criar</span>({
+  cliente: <span class="s">"Sua Empresa"</span>,
+  tipo: [<span class="s">"web"</span>, <span class="s">"mobile"</span>, <span class="s">"saas"</span>],
+  foco: <span class="s">"resultado"</span>,
+  prazo: <span class="n">sprints</span>,
+});
+
+projeto.<span class="f">deploy</span>(); <span class="c">// 🚀 no ar</span></pre>
+    </div>
+  </div>
+</section>
+
+{% if parceiros %}
+<section class="confiam" aria-label="Empresas que confiam na ApSoft">
+  <div class="wrap">
+    <p class="confiam-t">Empresas que confiam no nosso trabalho</p>
+    <div class="confiam-faixa{% if parceiros|length > 5 %} rolando{% endif %}">
+      <div class="confiam-trilho">
+        {% for p in parceiros %}{% include "site/_parceiro.html" %}{% endfor %}
+        {% if parceiros|length > 5 %}{% for p in parceiros %}{% include "site/_parceiro.html" with oculto=1 %}{% endfor %}{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="head reveal">
+      <small>Serviços</small>
+      <h2>Tudo o que sua empresa precisa em <span class="grad-txt">tecnologia</span></h2>
+      <p>Do planejamento ao suporte, cuidamos de todas as etapas do seu software.</p>
+    </div>
+    <div class="serv">
+      <div class="sv reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>Sistemas Web</h3><p>ERPs, painéis administrativos e portais sob medida, acessíveis de qualquer lugar.</p></div>
+      <div class="sv reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Aplicativos</h3><p>Apps responsivos e PWA para Android e iOS, com notificações e uso offline.</p></div>
+      <div class="sv reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><h3>SaaS &amp; Nuvem</h3><p>Plataformas por assinatura, multiempresa, com deploy e infraestrutura gerenciados.</p></div>
+      <div class="sv reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Integrações &amp; Automação</h3><p>APIs, pagamentos, WhatsApp, Instagram e automações que eliminam trabalho manual.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="head reveal">
+      <small>Portfólio</small>
+      <h2>Produtos <span class="grad-txt">desenvolvidos</span> pela ApSoft</h2>
+      <p>Soluções reais, em produção, ajudando empresas a operar melhor todos os dias.</p>
+    </div>
+    <div class="port">
+{% for p in produtos %}
+      <article class="pj{% if p.status == 'em_breve' %} pj-soon{% endif %} reveal" style="--c:{{ p.cor }}">
+        {% if p.status == 'em_breve' and not p.imagem %}
+        <div class="cover soon"><div class="soon-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.5 20.5 9.5M17.5 6.5 9 15l-3 .5.5-3L15 4M6.5 15.5 3 21"/></svg><b>Em breve</b></div></div>
+        {% elif p.link %}
+        <a class="cover" href="{{ p.link }}" target="_blank" rel="noopener" aria-label="Abrir {{ p.titulo }}">{% if p.imagem %}<img src="{{ p.imagem.url }}" alt="{{ p.alt|default:p.titulo }}" width="800" height="500" loading="lazy" decoding="async">{% endif %}</a>
+        {% else %}
+        <div class="cover">{% if p.imagem %}<img src="{{ p.imagem.url }}" alt="{{ p.alt|default:p.titulo }}" width="800" height="500" loading="lazy" decoding="async">{% endif %}</div>
+        {% endif %}
+        <div class="body">
+          <span class="cat">{{ p.categoria }}</span>
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.descricao }}</p>
+          <div class="chips">{% for d in p.lista_destaques %}<span>{{ d }}</span>{% endfor %}</div>
+          {% if p.status == 'em_breve' %}<span class="pj-link off">Em desenvolvimento</span>
+          {% elif p.link %}<a class="pj-link{% if p.tipo_link == 'telegram' %} tg{% endif %}" href="{{ p.link }}" target="_blank" rel="noopener">{{ p.rotulo_link }} {% if p.tipo_link == 'telegram' %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.6 3.4c.8.6 1.9.1 2.1-.8l3.2-15c.2-1.1-.9-2-1.9-1.6Z" fill="currentColor" stroke="none"/></svg>{% else %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>{% endif %}</a>{% endif %}
+        </div>
+      </article>
+{% endfor %}
+    </div>
+    {% if sites %}<div class="sites-head reveal">
+      <h3>Sites que desenvolvemos</h3>
+      <p>Sites profissionais criados para empresas de Pernambuco e de outros estados.</p>
+    </div>
+    <div class="sites">
+{% for s in sites %}
+      <a class="site reveal" href="{{ s.url }}" target="_blank" rel="noopener">
+        <span class="site-logo" style="background:{{ s.fundo }}"><img src="{{ s.logo.url }}" alt="Logo {{ s.nome }}" loading="lazy" decoding="async"></span>
+        <span class="site-body"><b>{{ s.nome }}</b><small>{{ s.categoria }}</small><em>{{ s.dominio }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></em></span>
+      </a>
+{% endfor %}
+    </div>{% endif %}
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="head reveal">
+      <small>Como trabalhamos</small>
+      <h2>Do briefing ao <span class="grad-txt">deploy</span></h2>
+      <p>Um processo claro, com entregas frequentes e você acompanhando cada etapa.</p>
+    </div>
+    <div class="steps">
+      <div class="st reveal"><h3>Descoberta</h3><p>Entendemos seu negócio, objetivos e o problema a ser resolvido.</p></div>
+      <div class="st reveal"><h3>Planejamento</h3><p>Definimos escopo, telas, prazos e investimento com transparência.</p></div>
+      <div class="st reveal"><h3>Desenvolvimento</h3><p>Entregas em ciclos curtos para você validar e ajustar durante o projeto.</p></div>
+      <div class="st reveal"><h3>Entrega &amp; Suporte</h3><p>Publicação em nuvem, treinamento e suporte contínuo para evoluir o sistema.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="regiao">
+  <div class="wrap reg">
+    <div class="reveal">
+      <small class="kick">Atendimento em Pernambuco</small>
+      <h2>Sistemas e sites em <span class="grad-txt">todo Pernambuco</span></h2>
+      <p>Somos uma empresa pernambucana de desenvolvimento de software. Criamos sistemas de gestão, sites profissionais, aplicativos, PDV, cardápio digital e sistemas de agendamento para comércios, clínicas, restaurantes, barbearias e indústrias de <b>todo Pernambuco</b> — da <b>Região Metropolitana do Recife</b> à <b>Zona da Mata</b>, <b>Agreste</b> e <b>Sertão</b>.</p>
+      <p>Atendimento presencial ou online para empresas de {{ cidades_texto }}.</p>
+      <ul class="cities">{% for c in cidades %}<li>{{ c }}</li>{% endfor %}</ul>
+    </div>
+    <div class="faq reveal">
+      <h3>Perguntas frequentes</h3>
+        <details class="qa"><summary>A ApSoft desenvolve sistemas em Pernambuco?</summary><p>Sim. A ApSoft desenvolve sistemas web, sites, aplicativos e plataformas SaaS para empresas de Carpina, Recife e todo Pernambuco, com atendimento presencial ou online.</p></details>
+        <details class="qa"><summary>Quais cidades a ApSoft atende?</summary><p>Atendemos todo Pernambuco: Recife e Região Metropolitana, Carpina e a Zona da Mata, Caruaru e o Agreste, Petrolina e o Sertão. Projetos para outros estados são feitos 100% online.</p></details>
+        <details class="qa"><summary>Quanto custa criar um sistema ou site?</summary><p>O valor depende do escopo: número de telas, integrações (pagamentos, WhatsApp, Instagram) e se o sistema será por assinatura. Preencha o formulário de contato para receber um orçamento sem compromisso.</p></details>
+        <details class="qa"><summary>Vocês fazem sistema de agendamento, PDV e cardápio digital?</summary><p>Sim. Temos produtos prontos como o ApPlanner (agendamento para clínicas, barbearias e salões), o ApFood (PDV e cardápio digital para restaurantes) e o ApPdv (vendas e estoque para armazéns), além de sistemas sob medida.</p></details>
+        <details class="qa"><summary>Em quanto tempo o sistema fica pronto?</summary><p>Sites institucionais costumam ficar prontos em poucas semanas. Sistemas sob medida são entregues em etapas, com versões funcionando para você testar durante o desenvolvimento.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="box reveal">
+      <div class="ct-info">
+        <small class="grad-txt" style="font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem">Contato</small>
+        <h2>Vamos tirar seu projeto do papel?</h2>
+        <p>Conte um pouco sobre a sua ideia. Nossa equipe analisa e retorna com uma proposta.</p>
+        <ul>
+          <li><i>✓</i>Resposta rápida pelo canal que você preferir</li>
+          <li><i>✓</i>Orçamento sem compromisso</li>
+          <li><i>✓</i>Seus dados ficam protegidos (LGPD)</li>
+        </ul>
+        <a href="https://www.instagram.com/apsoftofc/" target="_blank" rel="noopener" class="ig-card">
+          <span class="ig-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" class="dot"/></svg></span>
+          <span><b>@apsoftofc</b><small>Siga a ApSoft no Instagram</small></span>
+        </a>
+      </div>
+
+      <form id="form" novalidate>{% csrf_token %}
+        <div class="fg"><label for="nome">Nome *</label><input id="nome" name="nome" required maxlength="80" autocomplete="name"></div>
+        <div class="fg"><label for="empresa">Empresa</label><input id="empresa" name="empresa" maxlength="80" autocomplete="organization"></div>
+        <div class="fg"><label for="email">E-mail *</label><input id="email" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+        <div class="fg"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" maxlength="20" placeholder="(00) 00000-0000" autocomplete="tel"></div>
+        <div class="fg"><label for="interesse">Interesse *</label>
+          <select id="interesse" name="interesse" required>
+            <option value="">Selecione…</option>
+            <optgroup label="Desenvolvimento">
+              <option>Site</option>
+              <option>Sistema web</option>
+              <option>SaaS / Plataforma</option>
+              <option>Aplicativo</option>
+              <option>Integração / Automação</option>
+            </optgroup>
+            <optgroup label="Produtos ApSoft">
+              {% for p in produtos %}<option>{{ p.titulo }}</option>{% endfor %}
+            </optgroup>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="fg"><label for="orcamento">Orçamento estimado</label>
+          <select id="orcamento" name="orcamento">
+            <option value="">Prefiro não informar</option>
+            <option>Até R$ 5 mil</option><option>R$ 5 mil a R$ 15 mil</option>
+            <option>R$ 15 mil a R$ 40 mil</option><option>Acima de R$ 40 mil</option>
+          </select>
+        </div>
+        <div class="fg full"><label for="mensagem">Conte sobre o projeto *</label><textarea id="mensagem" name="mensagem" required maxlength="2000"></textarea></div>
+        <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="lgpd"><input type="checkbox" id="aceite" required> Concordo que a ApSoft use estes dados apenas para responder ao meu contato.</label>
+        <div class="msg" id="msg" role="status"></div>
+        <button class="btn btn-p" type="submit" id="enviar">Enviar mensagem →</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

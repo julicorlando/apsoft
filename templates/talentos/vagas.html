@@ -1,0 +1,21 @@
+{% extends "site/base.html" %}
+{% block title %}Vagas abertas · ApSoft{% endblock %}
+{% block descricao %}Vagas abertas na ApSoft para desenvolvimento, design e tecnologia em Pernambuco e remoto.{% endblock %}
+{% block content %}
+{% include "talentos/_hero.html" with titulo='Vagas <span class="grad-txt">abertas</span>' texto="Encontre a oportunidade certa e candidate-se." %}
+<section class="tal-vagas" style="padding-top:10px">
+  <div class="wrap">
+    <form method="get" class="filtros">
+      <input type="search" name="q" value="{{ q }}" placeholder="Buscar por cargo ou palavra-chave…">
+      <select name="area"><option value="">Todas as áreas</option>{% for k, n in areas %}<option value="{{ k }}"{% if k == area %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+      <label class="lgpd"><input type="checkbox" name="pcd" value="1"{% if pcd %} checked{% endif %}> Vagas PcD</label>
+      <button class="btn btn-p" type="submit">Filtrar</button>
+    </form>
+    {% if vagas %}
+      <div class="vagas-grid">{% for v in vagas %}{% include "talentos/_vaga_card.html" %}{% endfor %}</div>
+    {% else %}
+      <div class="doc-card" style="text-align:center"><p>Nenhuma vaga encontrada com esses filtros.</p><p style="margin-top:12px"><a class="btn btn-o" href="{% url 'talentos:cadastro' %}">Cadastrar currículo no banco</a></p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

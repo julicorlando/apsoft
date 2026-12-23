@@ -1,0 +1,10 @@
+{% extends "site/base.html" %}
+{% block title %}Página não encontrada · ApSoft{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="doc"><div class="wrap doc-wrap" style="text-align:center;padding:60px 0">
+  <h1 style="font-size:4rem" class="grad-txt">404</h1>
+  <p style="color:var(--mut);margin:10px 0 26px">Não encontramos esta página.</p>
+  <a class="btn btn-p" href="{% url 'home' %}">Voltar ao início</a>
+</div></section>
+{% endblock %}

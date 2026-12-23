@@ -1,0 +1,8 @@
+<section class="tal-hero">
+  <div class="wrap">
+    <small class="kick">Banco de Talentos ApSoft</small>
+    <h1>{{ titulo|safe }}</h1>
+    <p>{{ texto }}</p>
+    {% if botoes %}<div class="cta"><a class="btn btn-p" href="{% url 'talentos:cadastro' %}">Cadastrar meu currículo →</a><a class="btn btn-o" href="{% url 'talentos:vagas' %}">Ver vagas abertas</a></div>{% endif %}
+  </div>
+</section>

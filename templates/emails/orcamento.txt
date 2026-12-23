@@ -1,0 +1,15 @@
+Olá{% if orc.destinatario_nome %}, {{ orc.destinatario_nome }}{% endif %}!
+
+Segue a proposta da ApSoft para "{{ orc.titulo }}" ({{ orc.numero }}).
+
+Valor: {{ orc.total_unico_fmt }}{% if orc.total_mensal %} + {{ orc.total_mensal_fmt }}/mês{% endif %}
+Válida até: {{ orc.validade|date:"d/m/Y" }}
+
+Veja os detalhes e aprove online: {{ orc.link_publico }}
+O PDF segue em anexo.
+{% if mensagem_extra %}
+{{ mensagem_extra }}
+{% endif %}
+Qualquer dúvida, é só responder este e-mail.
+
+Equipe ApSoft · apsoft.dev.br

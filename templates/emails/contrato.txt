@@ -1,0 +1,8 @@
+Olá!
+
+Segue o contrato {{ ctr.numero }} da ApSoft ({{ ctr.objeto }}) para leitura e aceite eletrônico:
+{{ ctr.link_publico }}
+
+O PDF segue em anexo.
+
+Equipe ApSoft · apsoft.dev.br

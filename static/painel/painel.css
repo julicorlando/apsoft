@@ -1,0 +1,81 @@
+/* Estilos próprios do painel ApSoft (complementam o Unfold) */
+:root { --ap1: #7c5cff; --ap2: #22d3ee; }
+
+.dash { display: flex; flex-direction: column; gap: 24px; }
+.dash-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+.dash-head h1 { font-size: 1.6rem; font-weight: 700; }
+.dash-head p { opacity: .65; text-transform: capitalize; }
+.dash-atalhos { display: flex; flex-wrap: wrap; gap: 8px; }
+.dash-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(127,127,127,.25); font-weight: 600; font-size: .88rem; }
+.dash-btn .material-symbols-outlined { font-size: 18px; }
+.dash-btn.primario { background: linear-gradient(135deg, var(--ap1), var(--ap2)); color: #fff; border: 0; }
+.dash-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.dash-kpi { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(127,127,127,.2); background: rgba(127,127,127,.04); transition: border-color .2s, transform .2s; }
+.dash-kpi:hover { border-color: var(--ap1); transform: translateY(-2px); }
+.dash-kpi .material-symbols-outlined { position: absolute; right: 16px; top: 16px; color: var(--ap1); }
+.dash-kpi small { opacity: .7; font-size: .8rem; }
+.dash-kpi strong { font-size: 1.55rem; font-weight: 700; }
+.dash-kpi em { font-style: normal; opacity: .6; font-size: .78rem; }
+.dash-kpi.alerta { border-color: #ef4444; }
+.dash-kpi.alerta .material-symbols-outlined { color: #ef4444; }
+.dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.dash-card { border: 1px solid rgba(127,127,127,.2); border-radius: 14px; padding: 16px 18px; }
+.dash-card h2 { font-weight: 700; font-size: .95rem; margin-bottom: 10px; }
+.dash-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid rgba(127,127,127,.15); font-size: .86rem; }
+.dash-row:hover { color: var(--ap1); }
+.dash-row > span:last-child { white-space: nowrap; flex: none; }
+.dash-row small { display: block; opacity: .6; font-size: .76rem; }
+.dash-row .tag { font-size: .72rem; padding: 2px 8px; border-radius: 999px; background: rgba(124,92,255,.12); color: var(--ap1); white-space: nowrap; }
+.dash-row .tag.visualizado { background: rgba(245,158,11,.15); color: #b45309; }
+.dash-row .atrasado { color: #ef4444; }
+.dash-prog { width: 80px; height: 6px; border-radius: 4px; background: rgba(127,127,127,.2); overflow: hidden; flex: none; }
+.dash-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--ap1), var(--ap2)); }
+.vazio { opacity: .55; font-size: .85rem; padding: 8px 0; }
+@media (max-width: 1100px) { .dash-kpis { grid-template-columns: repeat(2, 1fr); } .dash-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .dash-kpis, .dash-grid { grid-template-columns: 1fr; } }
+
+/* Envio de orçamento/contrato */
+.painel-envio { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.painel-envio .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(127,127,127,.3); font-weight: 600; font-size: .85rem; }
+.painel-envio .btn:hover { border-color: var(--ap1); }
+.painel-envio .btn.whats { background: #25d366; color: #fff; border-color: #25d366; }
+.painel-envio input { flex: 1 1 280px; min-width: 220px; padding: 7px 10px; border-radius: 8px; border: 1px dashed rgba(127,127,127,.4); background: transparent; font-size: .8rem; }
+.painel-envio small { width: 100%; opacity: .65; }
+.totais b { font-size: 1.05rem; }
+
+/* Logos */
+.logo-mini { display: inline-grid; place-items: center; width: 96px; height: 44px; border-radius: 8px; padding: 4px 8px; }
+.logo-mini.claro { background: #fff; border: 1px solid #e5e7eb; }
+.logo-mini.escuro { background: #0b1020; }
+.logo-mini img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.logo-comparativo { display: flex; flex-wrap: wrap; gap: 14px; }
+.logo-comparativo figure { width: 220px; height: 130px; border-radius: 12px; border: 1px solid rgba(127,127,127,.25); display: grid; place-items: center; padding: 14px; position: relative; background: #fff; }
+.logo-comparativo img { max-width: 100%; max-height: 80px; object-fit: contain; }
+.logo-comparativo figcaption { position: absolute; bottom: 6px; font-size: .72rem; opacity: .7; color: #333; }
+.logo-comparativo .xadrez { background: repeating-conic-gradient(#d4d4d8 0 25%, #fff 0 50%) 50% / 18px 18px; }
+.logo-comparativo .no-site { background: #0b1020; }
+.logo-comparativo .no-site img { filter: brightness(0) invert(1); opacity: .8; }
+.logo-comparativo .no-site figcaption { color: #cbd5e1; }
+.thumb-16x10 { width: 96px; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: 6px; }
+.site-mini { display: inline-grid; place-items: center; width: 96px; height: 48px; border-radius: 6px; overflow: hidden; }
+.site-mini img { width: 100%; height: 100%; object-fit: contain; }
+
+/* SEO */
+.previa-google { max-width: 600px; padding: 14px 16px; border-radius: 10px; background: #fff; color: #202124; font-family: arial, sans-serif; border: 1px solid #e5e7eb; }
+.previa-google small { color: #4d5156; font-size: 12px; display: block; }
+.previa-google b { color: #1a0dab; font-size: 19px; font-weight: 400; display: block; margin: 2px 0; }
+.previa-google p { color: #4d5156; font-size: 14px; line-height: 1.5; }
+.previa-google em { display: block; margin-top: 8px; font-size: 11px; color: #70757a; font-style: normal; }
+.lista-links li { margin: 4px 0; }
+.lista-links a { color: var(--ap1); font-weight: 600; }
+
+/* Projetos / financeiro */
+.barra { display: inline-block; width: 90px; height: 6px; border-radius: 4px; background: rgba(127,127,127,.2); overflow: hidden; vertical-align: middle; margin-right: 6px; }
+.barra span { display: block; height: 100%; background: linear-gradient(90deg, var(--ap1), var(--ap2)); }
+.fin-resumo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 6px; }
+.fin-resumo div { border: 1px solid rgba(127,127,127,.2); border-radius: 12px; padding: 12px 16px; }
+.fin-resumo small { display: block; opacity: .65; font-size: .78rem; }
+.fin-resumo strong { font-size: 1.2rem; }
+.fin-nota { opacity: .55; font-size: .75rem; margin-bottom: 14px; }
+.resumo-cliente a { color: var(--ap1); font-weight: 600; }
+@media (max-width: 800px) { .fin-resumo { grid-template-columns: 1fr 1fr; } }

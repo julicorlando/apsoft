@@ -1,0 +1,17 @@
+{% extends "site/base.html" %}
+{% block title %}Cadastrar currículo · Banco de Talentos ApSoft{% endblock %}
+{% block descricao %}Cadastre seu currículo no Banco de Talentos da ApSoft e seja lembrado nas próximas vagas de tecnologia.{% endblock %}
+{% block content %}
+{% include "talentos/_hero.html" with titulo='Cadastre seu <span class="grad-txt">currículo</span>' texto="Leva 2 minutos. Seus dados ficam protegidos e só são usados em processos seletivos da ApSoft." %}
+<section class="doc" style="padding-top:0">
+  <div class="wrap doc-wrap">
+    {% for m in messages %}<div class="aviso {{ m.tags }}">{{ m }}</div>{% endfor %}
+    <div class="doc-card aceite">
+      <form method="post" enctype="multipart/form-data" class="aceite-form" novalidate>
+        {% include "talentos/_form.html" %}
+        <button class="btn btn-p full" type="submit">Enviar cadastro →</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

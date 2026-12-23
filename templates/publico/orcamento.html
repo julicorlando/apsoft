@@ -1,0 +1,92 @@
+{% extends "site/base.html" %}
+{% block title %}Orçamento {{ orc.numero }} · ApSoft{% endblock %}
+{% block descricao %}Proposta comercial da ApSoft.{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block body_class %}doc-page{% endblock %}
+{% block content %}
+<section class="doc">
+  <div class="wrap doc-wrap">
+    {% for m in messages %}<div class="aviso {{ m.tags }}">{{ m }}</div>{% endfor %}
+
+    <div class="doc-topo">
+      <div>
+        <small class="kick">Proposta comercial · {{ orc.numero }}</small>
+        <h1>{{ orc.titulo }}</h1>
+        <p class="doc-para">Para <b>{{ orc.destinatario_empresa }}</b>{% if orc.destinatario_nome and orc.destinatario_nome != orc.destinatario_empresa %} · {{ orc.destinatario_nome }}{% endif %}</p>
+      </div>
+      <div class="doc-status st-{{ orc.status }}">
+        {{ orc.get_status_display }}
+        <small>{% if orc.status == 'aprovado' %}em {{ orc.respondido_em|date:"d/m/Y" }}{% else %}válido até {{ orc.validade|date:"d/m/Y" }}{% endif %}</small>
+      </div>
+    </div>
+
+    {% if orc.apresentacao %}<div class="doc-card"><h2>Escopo</h2><div class="doc-texto">{{ orc.apresentacao|linebreaks }}</div></div>{% endif %}
+
+    <div class="doc-card">
+      <h2>Investimento</h2>
+      <table class="doc-tab">
+        <thead><tr><th>Item</th><th class="num">Qtd.</th><th class="num">Valor</th><th class="num">Total</th></tr></thead>
+        <tbody>
+          {% for i in unicos %}
+          <tr><td><b>{{ i.descricao }}</b>{% if i.detalhes %}<small>{{ i.detalhes|linebreaksbr }}</small>{% endif %}</td>
+              <td class="num">{{ i.quantidade|floatformat:"-2" }}</td><td class="num">{{ i.unitario_fmt }}</td><td class="num">{{ i.total_fmt }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if unicos %}
+      <div class="doc-total">
+        {% if orc.desconto %}<span>Desconto: − R$ {{ orc.desconto|floatformat:2 }}</span>{% endif %}
+        <span>Valor único <strong>{{ orc.total_unico_fmt }}</strong></span>
+      </div>
+      {% endif %}
+
+      {% if mensais %}
+      <h3 class="doc-sub">Mensalidades</h3>
+      <table class="doc-tab">
+        <tbody>
+          {% for i in mensais %}
+          <tr><td><b>{{ i.descricao }}</b>{% if i.detalhes %}<small>{{ i.detalhes|linebreaksbr }}</small>{% endif %}</td>
+              <td class="num">{{ i.quantidade|floatformat:"-2" }}</td><td class="num">{{ i.unitario_fmt }}</td><td class="num">{{ i.total_fmt }}/mês</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="doc-total"><span>Total mensal <strong>{{ orc.total_mensal_fmt }}</strong></span></div>
+      {% endif %}
+    </div>
+
+    <div class="doc-grid">
+      {% if orc.prazo_entrega %}<div class="doc-card"><h2>Prazo</h2><p>{{ orc.prazo_entrega }}</p></div>{% endif %}
+      {% if orc.condicoes %}<div class="doc-card"><h2>Condições de pagamento</h2><div class="doc-texto">{{ orc.condicoes|linebreaks }}</div></div>{% endif %}
+    </div>
+    {% if orc.observacoes %}<div class="doc-card"><h2>Observações</h2><div class="doc-texto">{{ orc.observacoes|linebreaks }}</div></div>{% endif %}
+
+    <div class="doc-acoes">
+      <a class="btn btn-o" href="{% url 'orcamento_pdf' orc.token %}" target="_blank">📄 Baixar PDF</a>
+    </div>
+
+    {% if orc.pode_responder %}
+    <div class="doc-card aceite" id="aceite">
+      <h2>Aprovar orçamento</h2>
+      <p>Ao aprovar, você confirma que leu e concorda com o escopo, os valores e as condições acima. Registramos data, hora e IP do aceite.</p>
+      <form method="post" class="aceite-form">{% csrf_token %}
+        <input type="hidden" name="acao" value="aprovar">
+        <div class="fg"><label for="nome">Seu nome completo *</label><input id="nome" name="nome" required maxlength="120"></div>
+        <div class="fg"><label for="documento">CPF ou CNPJ *</label><input id="documento" name="documento" required maxlength="18" inputmode="numeric"></div>
+        <label class="lgpd full"><input type="checkbox" name="concordo" value="1" required> Li e concordo com este orçamento.</label>
+        <button class="btn btn-p full" type="submit">✅ Aprovar orçamento</button>
+      </form>
+      <details class="recusar">
+        <summary>Não vai seguir agora? Conte o motivo</summary>
+        <form method="post">{% csrf_token %}
+          <input type="hidden" name="acao" value="recusar">
+          <textarea name="motivo" rows="3" placeholder="Ex.: valor acima do previsto, prazo, outro fornecedor… (opcional)"></textarea>
+          <button class="btn btn-o" type="submit">Recusar orçamento</button>
+        </form>
+      </details>
+    </div>
+    {% elif orc.status == 'aprovado' %}
+    <div class="doc-card aceite ok"><h2>✅ Orçamento aprovado</h2><p>Aprovado por {{ orc.aceite_nome }} em {{ orc.respondido_em|date:"d/m/Y \à\s H:i" }}. Em breve enviaremos o contrato.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

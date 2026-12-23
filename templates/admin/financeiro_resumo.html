@@ -1,0 +1,8 @@
+{% if resumo_financeiro %}
+<div class="fin-resumo">
+  {% for rotulo, valor in resumo_financeiro %}
+  <div><small>{{ rotulo }}</small><strong>{{ valor }}</strong></div>
+  {% endfor %}
+</div>
+<p class="fin-nota">Os totais seguem os filtros aplicados na lista.</p>
+{% endif %}

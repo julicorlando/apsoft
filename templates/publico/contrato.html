@@ -1,0 +1,38 @@
+{% extends "site/base.html" %}
+{% load apsoft %}
+{% block title %}Contrato {{ ctr.numero }} · ApSoft{% endblock %}
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+{% block body_class %}doc-page{% endblock %}
+{% block content %}
+<section class="doc">
+  <div class="wrap doc-wrap">
+    {% for m in messages %}<div class="aviso {{ m.tags }}">{{ m }}</div>{% endfor %}
+    <div class="doc-topo">
+      <div>
+        <small class="kick">Contrato · {{ ctr.numero }}</small>
+        <h1>{{ ctr.objeto }}</h1>
+        <p class="doc-para">Contratante: <b>{{ ctr.cliente.nome }}</b></p>
+      </div>
+      <div class="doc-status st-{% if ctr.assinado_em %}aprovado{% else %}enviado{% endif %}">
+        {% if ctr.assinado_em %}Aceito<small>em {{ ctr.assinado_em|date:"d/m/Y" }}</small>{% else %}Aguardando aceite{% endif %}
+      </div>
+    </div>
+    <div class="doc-card contrato-texto">{{ ctr.conteudo|contrato_html }}</div>
+    <div class="doc-acoes"><a class="btn btn-o" href="{% url 'contrato_pdf' ctr.token %}" target="_blank">📄 Baixar PDF</a></div>
+    {% if not ctr.assinado_em and ctr.status == 'aguardando' %}
+    <div class="doc-card aceite" id="aceite">
+      <h2>Aceite eletrônico</h2>
+      <p>Ao confirmar, você declara que leu e aceita todas as cláusulas deste contrato. Ficam registrados seu nome, CPF/CNPJ, data, hora e IP (Lei nº 14.063/2020 e MP 2.200-2/2001, art. 10, §2º).</p>
+      <form method="post" class="aceite-form">{% csrf_token %}
+        <div class="fg"><label for="nome">Nome completo *</label><input id="nome" name="nome" required maxlength="120"></div>
+        <div class="fg"><label for="documento">CPF ou CNPJ *</label><input id="documento" name="documento" required maxlength="18" inputmode="numeric"></div>
+        <label class="lgpd full"><input type="checkbox" name="concordo" value="1" required> Li e aceito o contrato {{ ctr.numero }}.</label>
+        <button class="btn btn-p full" type="submit">🖊️ Aceitar contrato</button>
+      </form>
+    </div>
+    {% elif ctr.assinado_em %}
+    <div class="doc-card aceite ok"><h2>✅ Contrato aceito</h2><p>Aceito eletronicamente por {{ ctr.assinado_nome }} em {{ ctr.assinado_em|date:"d/m/Y \à\s H:i" }}.</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

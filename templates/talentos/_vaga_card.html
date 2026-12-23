@@ -1,0 +1,7 @@
+<a class="vaga-card reveal" href="{{ v.get_absolute_url }}">
+  <div class="vaga-top"><span class="vaga-area">{{ v.get_area_display }}</span>{% if v.pcd %}<span class="vaga-pcd">PcD</span>{% endif %}</div>
+  <h3>{{ v.titulo }}</h3>
+  <p>{{ v.resumo }}</p>
+  <div class="chips"><span>{{ v.get_modalidade_display }}</span><span>{{ v.get_contratacao_display }}</span>{% if v.nivel %}<span>{{ v.get_nivel_display }}</span>{% endif %}{% if v.local %}<span>{{ v.local }}</span>{% endif %}</div>
+  <em>Ver vaga e candidatar-se →</em>
+</a>

@@ -1,0 +1,11 @@
+{% extends "pdf/_base.html" %}
+{% load apsoft %}
+{% block doc_id %}Contrato<strong>{{ ctr.numero }}</strong>{{ ctr.inicio|date:"d/m/Y" }}{% endblock %}
+{% block corpo %}
+<div class="ctr" style="text-align:justify">{{ ctr.conteudo|contrato_html }}</div>
+{% if ctr.assinado_em %}
+<div class="assin">✔ Aceite eletrônico por <b>{{ ctr.assinado_nome }}</b> (CPF/CNPJ {{ ctr.assinado_documento }}) em {{ ctr.assinado_em|date:"d/m/Y H:i" }} · IP {{ ctr.assinado_ip }} · Documento {{ ctr.numero }} · código {{ ctr.token|slice:":10" }}</div>
+{% else %}
+<p class="muted" style="margin-top:22px">Aceite eletrônico disponível em: <b>{{ ctr.link_publico }}</b></p>
+{% endif %}
+{% endblock %}

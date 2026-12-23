@@ -1,0 +1,93 @@
+{% extends 'admin/base.html' %}
+{% load i18n humanize %}
+
+{% block title %}Dashboard | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+
+{% block content %}
+<div class="dash">
+  <div class="dash-head">
+    <div>
+      <h1>Olá{% if request.user.first_name %}, {{ request.user.first_name }}{% endif %} 👋</h1>
+      <p>{{ hoje|date:"l, d \d\e F \d\e Y" }}</p>
+    </div>
+    <div class="dash-atalhos">
+      <a href="{{ links.novo_orc }}" class="dash-btn primario"><span class="material-symbols-outlined">add</span>Novo orçamento</a>
+      <a href="{{ links.novo_lead }}" class="dash-btn"><span class="material-symbols-outlined">person_add</span>Lead</a>
+      <a href="{{ links.novo_lanc }}" class="dash-btn"><span class="material-symbols-outlined">payments</span>Lançamento</a>
+      <a href="{{ links.nova_logo }}" class="dash-btn"><span class="material-symbols-outlined">verified</span>Logo de cliente</a>
+    </div>
+  </div>
+
+  <div class="dash-kpis">
+    {% for k in kpis %}
+    <a href="{{ k.url }}" class="dash-kpi{% if k.alerta %} alerta{% endif %}">
+      <span class="material-symbols-outlined">{{ k.icone }}</span>
+      <small>{{ k.titulo }}</small>
+      <strong>{{ k.valor }}</strong>
+      <em>{{ k.sub }}</em>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="dash-grid">
+    <section class="dash-card">
+      <h2>Orçamentos aguardando resposta</h2>
+      {% for o in orc_aguardando %}
+        <a class="dash-row" href="{% url 'admin:comercial_orcamento_change' o.pk %}">
+          <span><b>{{ o.numero }}</b> · {{ o.titulo }}<small>{{ o.destinatario_empresa }}</small></span>
+          <span class="tag {{ o.status }}">{{ o.get_status_display }}</span>
+        </a>
+      {% empty %}<p class="vazio">Nenhum orçamento aguardando.</p>{% endfor %}
+    </section>
+
+    <section class="dash-card">
+      <h2>Vencimentos (próximos 30 dias)</h2>
+      {% for l in vencimentos %}
+        <a class="dash-row" href="{% url 'admin:financeiro_lancamento_change' l.pk %}">
+          <span>{{ l.descricao }}<small>{{ l.cliente|default:"—" }}</small></span>
+          <span class="{% if l.vencimento < hoje %}atrasado{% endif %}">{{ l.vencimento|date:"d/m" }} · <b>{{ l.valor_fmt }}</b></span>
+        </a>
+      {% empty %}<p class="vazio">Nada a receber nos próximos 30 dias.</p>{% endfor %}
+    </section>
+
+    <section class="dash-card">
+      <h2>Projetos em andamento</h2>
+      {% for p in projetos %}
+        <a class="dash-row" href="{% url 'admin:projetos_projeto_change' p.pk %}">
+          <span>{{ p.nome }}<small>{{ p.cliente }} · {{ p.get_status_display }}</small></span>
+          <span class="dash-prog"><i style="width:{{ p.progresso }}%"></i></span>
+        </a>
+      {% empty %}<p class="vazio">Nenhum projeto em andamento.</p>{% endfor %}
+    </section>
+
+    <section class="dash-card">
+      <h2>Leads para atender</h2>
+      {% for l in leads %}
+        <a class="dash-row" href="{% url 'admin:crm_lead_change' l.pk %}">
+          <span>{{ l.nome }}{% if l.empresa %} · {{ l.empresa }}{% endif %}<small>{{ l.interesse|default:l.get_origem_display }}</small></span>
+          <span class="tag">{{ l.criado_em|naturaltime }}</span>
+        </a>
+      {% empty %}<p class="vazio">Nenhum lead pendente. 🎉</p>{% endfor %}
+    </section>
+
+    <section class="dash-card">
+      <h2>Contratos terminando em 30 dias</h2>
+      {% for c in contratos_vencendo %}
+        <a class="dash-row" href="{% url 'admin:comercial_contrato_change' c.pk %}">
+          <span>{{ c.numero }} · {{ c.cliente }}<small>{{ c.objeto }}</small></span>
+          <span class="atrasado">{{ c.fim|date:"d/m/Y" }}</span>
+        </a>
+      {% empty %}<p class="vazio">Nenhum contrato terminando.</p>{% endfor %}
+    </section>
+
+    <section class="dash-card">
+      <h2>Banco de Talentos e site</h2>
+      <a class="dash-row" href="{{ links.candidaturas }}"><span>Candidaturas novas</span><b>{{ talentos.novas }}</b></a>
+      <a class="dash-row" href="{% url 'admin:talentos_vaga_changelist' %}?status__exact=aberta"><span>Vagas abertas</span><b>{{ talentos.vagas }}</b></a>
+      <a class="dash-row" href="{{ links.seo }}"><span>SEO e Google</span><span class="material-symbols-outlined">travel_explore</span></a>
+      <a class="dash-row" href="{{ SITE_URL }}" target="_blank"><span>Abrir o site</span><span class="material-symbols-outlined">open_in_new</span></a>
+    </section>
+  </div>
+</div>
+{% endblock %}

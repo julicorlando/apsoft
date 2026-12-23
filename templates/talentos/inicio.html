@@ -1,0 +1,38 @@
+{% extends "site/base.html" %}
+{% block title %}Trabalhe na ApSoft · Vagas em tecnologia em Pernambuco{% endblock %}
+{% block descricao %}Banco de Talentos da ApSoft: vagas para desenvolvedores, designers e profissionais de tecnologia em Pernambuco e remoto. Cadastre seu currículo.{% endblock %}
+{% block content %}
+{% for m in messages %}<div class="wrap"><div class="aviso {{ m.tags }}" style="margin-top:24px">{{ m }}</div></div>{% endfor %}
+{% include "talentos/_hero.html" with titulo='Seu talento tem lugar na <span class="grad-txt">ApSoft</span>.' texto="Procuramos pessoas que gostam de construir software de verdade. Candidate-se às vagas abertas ou deixe seu currículo no nosso banco de talentos: consultamos os perfis sempre que surge uma oportunidade." botoes=1 %}
+
+<section class="tal-passos">
+  <div class="wrap">
+    <div class="head reveal"><small>Como funciona</small><h2>Três passos até a sua vaga</h2></div>
+    <div class="steps tal-steps">
+      <div class="st reveal"><h3>Cadastre-se</h3><p>Preencha seus dados, áreas de interesse e anexe o currículo em PDF ou Word.</p></div>
+      <div class="st reveal"><h3>Candidate-se</h3><p>Escolha uma vaga aberta e envie sua candidatura em um clique.</p></div>
+      <div class="st reveal"><h3>Triagem</h3><p>Nossa equipe avalia os perfis e entra em contato com quem seguir no processo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tal-vagas">
+  <div class="wrap">
+    <div class="head reveal"><small>Oportunidades</small><h2>Vagas abertas agora</h2></div>
+    {% if vagas %}
+      <div class="vagas-grid">{% for v in vagas %}{% include "talentos/_vaga_card.html" %}{% endfor %}</div>
+      {% if total_vagas > 6 %}<p style="text-align:center;margin-top:26px"><a class="btn btn-o" href="{% url 'talentos:vagas' %}">Ver todas as {{ total_vagas }} vagas</a></p>{% endif %}
+    {% else %}
+      <div class="doc-card" style="text-align:center"><p>Nenhuma vaga aberta no momento. Deixe seu currículo no banco de talentos e avisaremos quando surgir uma oportunidade.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="tal-cta">
+  <div class="wrap"><div class="box-cta reveal">
+    <h2>Não encontrou a vaga ideal?</h2>
+    <p>Cadastre-se no banco de talentos. Quando abrirmos uma oportunidade na sua área, seu perfil aparece na triagem.</p>
+    <a class="btn btn-p" href="{% url 'talentos:cadastro' %}">Quero fazer parte →</a>
+  </div></div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 22mm 18mm 24mm;
+    @bottom-left { content: "{{ empresa.nome }}{% if empresa.cnpj %} · CNPJ {{ empresa.cnpj }}{% endif %} · apsoft.dev.br"; font: 8pt Helvetica, Arial, sans-serif; color: #8a8fa3; }
+    @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 8pt Helvetica, Arial, sans-serif; color: #8a8fa3; } }
+  * { box-sizing: border-box; }
+  body { font: 10pt/1.55 Helvetica, Arial, sans-serif; color: #1d2333; }
+  .topo { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #7c5cff; padding-bottom: 12px; margin-bottom: 22px; }
+  .marca { display: flex; align-items: center; gap: 10px; }
+  .marca img { width: 36px; height: 36px; }
+  .marca b { font-size: 18pt; letter-spacing: -.5px; }
+  .marca b span { color: #7c5cff; }
+  .doc-id { text-align: right; font-size: 9pt; color: #5b6275; }
+  .doc-id strong { display: block; font-size: 12pt; color: #1d2333; }
+  h1 { font-size: 17pt; margin: 0 0 4px; }
+  h2 { font-size: 11pt; color: #5a33db; text-transform: uppercase; letter-spacing: .06em; margin: 20px 0 8px; }
+  .muted { color: #5b6275; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 8.5pt; color: #5b6275; border-bottom: 1px solid #d6d9e3; padding: 6px 4px; font-weight: normal; }
+  td { padding: 8px 4px; border-bottom: 1px solid #eceef4; vertical-align: top; }
+  td small { display: block; color: #5b6275; font-size: 8.5pt; }
+  .n { text-align: right; white-space: nowrap; }
+  .total { text-align: right; margin-top: 10px; font-size: 10pt; }
+  .total strong { font-size: 15pt; color: #1d2333; margin-left: 6px; }
+  .caixa { border: 1px solid #d6d9e3; border-radius: 6px; padding: 10px 12px; }
+  .grid2 { display: flex; gap: 12px; } .grid2 > div { flex: 1; }
+  .ctr-titulo { text-align: center; font-size: 13pt; margin: 0 0 16px; }
+  .ctr-clausula { font-size: 10pt; color: #5a33db; margin: 16px 0 4px; }
+  .ctr p { margin: 0 0 8px; }
+  .assin { margin-top: 26px; padding: 10px 12px; border: 1px solid #b9f0c6; background: #f0fdf4; border-radius: 6px; font-size: 9pt; }
+</style></head>
+<body>
+  <div class="topo">
+    <div class="marca"><img src="static/site/logo.png"><b>Ap<span>Soft</span></b></div>
+    <div class="doc-id">{% block doc_id %}{% endblock %}</div>
+  </div>
+  {% block corpo %}{% endblock %}
+</body></html>
