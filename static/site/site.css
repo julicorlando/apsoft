@@ -18,7 +18,9 @@
   header.scrolled{border-color:var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
   .logo svg{height:38px;width:auto;display:block}
-  .menu{display:flex;gap:32px;font-size:.95rem;color:var(--mut)}
+  .menu{display:flex;gap:26px;font-size:.95rem;color:var(--mut)}
+  .menu a,.nav .btn{white-space:nowrap}
+  @media (max-width:1180px) and (min-width:1001px){.menu{gap:16px;font-size:.88rem}.nav .btn-p{padding:10px 16px;font-size:.88rem}}
   .menu a:hover{color:var(--txt)}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s}
   .btn-p{background:var(--grad);color:#fff;box-shadow:0 8px 30px -8px rgba(124,92,255,.6)}
@@ -178,11 +180,13 @@
     .port,.sites{grid-template-columns:1fr 1fr}
     #contato .box{padding:36px 26px}
   }
-  @media (max-width:720px){
-    .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  @media (max-width:1000px){
+    .menu{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);display:none;font-size:.95rem}
     .menu.open{display:flex}
     .menu a{padding:16px 6%;border-top:1px solid var(--line)}
     .burger{display:block}
+  }
+  @media (max-width:720px){
     .nav .btn-p{display:none}
     .serv,.steps,.port,form{grid-template-columns:1fr}
     .sites{grid-template-columns:1fr 1fr;gap:12px}

@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_BR\n"
+
+msgid "Welcome back to"
+msgstr "Bem-vindo ao"
+
+msgid "Return to site"
+msgstr "Voltar ao site"
+
+msgid "Forgotten your login credentials?"
+msgstr "Esqueceu seus dados de acesso?"
