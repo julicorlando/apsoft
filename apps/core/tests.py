@@ -47,6 +47,22 @@ class FluxosTest(TestCase):
         self.assertIn('id="regiao"', home); self.assertIn("#regiao", home)
         self.assertIn("/sobre/", self.site.get("/sitemap.xml").content.decode())
 
+    def test_garantir_admin(self):
+        import os
+        from unittest import mock
+        from django.contrib.auth.models import User
+        from django.core.management import call_command
+        env = {"DJANGO_SUPERUSER_USERNAME": "julio", "DJANGO_SUPERUSER_PASSWORD": "Senha-Teste-123"}
+        with mock.patch.dict(os.environ, env):
+            call_command("garantir_admin", verbosity=0)
+            call_command("garantir_admin", verbosity=0)
+        u = User.objects.get(username="julio")
+        self.assertTrue(u.is_superuser and u.check_password("Senha-Teste-123"))
+        with mock.patch.dict(os.environ, {**env, "DJANGO_SUPERUSER_PASSWORD": "Outra-Senha-456"}):
+            call_command("garantir_admin", verbosity=0)
+        u.refresh_from_db()
+        self.assertTrue(u.check_password("Outra-Senha-456"))
+
     def test_painel_exige_login(self):
         r = Client(HTTP_HOST="admin.apsoft.dev.br").get("/")
         self.assertEqual(r.status_code, 302)
