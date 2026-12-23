@@ -227,6 +227,8 @@ UNFOLD = {
                 _link("Empresas que confiam", "verified", "admin:vitrine_parceiro_changelist"),
                 _link("Portfólio · produtos", "apps", "admin:vitrine_produto_changelist"),
                 _link("Portfólio · sites", "language", "admin:vitrine_sitecriado_changelist"),
+                _link("Sobre nós / seções", "info", "admin:core_institucional_changelist"),
+                _link("Perguntas frequentes", "quiz", "admin:core_perguntafrequente_changelist"),
                 _link("SEO / Google", "travel_explore", "admin:core_seo_changelist"),
                 _link("Checklist do Google", "checklist", "admin:core_checklistseo_changelist"),
                 _link("Dados da empresa", "business", "admin:core_empresa_changelist"),

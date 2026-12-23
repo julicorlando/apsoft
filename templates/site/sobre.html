@@ -1,0 +1,72 @@
+{% extends "site/base.html" %}
+{% block title %}Sobre nós · ApSoft{% endblock %}
+{% block descricao %}Conheça a ApSoft: quem somos, nossa missão, visão e valores no desenvolvimento de sistemas web, sites e aplicativos.{% endblock %}
+{% block og_titulo %}Sobre a ApSoft{% endblock %}
+{% block head_extra %}<script type="application/ld+json">{{ ld_json|safe }}</script>{% endblock %}
+{% block content %}
+<section class="pg-hero">
+  <div class="wrap pg-wrap reveal">
+    <small class="kick">Sobre nós</small>
+    <h1>Software feito por quem <span class="grad-txt">usa software todo dia</span>.</h1>
+    {% for p in inst.paragrafos %}<p>{{ p }}</p>{% endfor %}
+    <div class="stats">
+      <div><strong class="grad-txt">{{ total_projetos }}+</strong><span>projetos entregues</span></div>
+      <div><strong class="grad-txt">100%</strong><span>código sob medida</span></div>
+      <div><strong class="grad-txt">24/7</strong><span>sistemas em nuvem</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="mv">
+  <div class="wrap mv-grid">
+    <article class="mv-card reveal">
+      <span class="mv-ic" aria-hidden="true">🎯</span>
+      <h2>Missão</h2>
+      <p>{{ inst.missao|linebreaksbr }}</p>
+    </article>
+    <article class="mv-card reveal">
+      <span class="mv-ic" aria-hidden="true">🔭</span>
+      <h2>Visão</h2>
+      <p>{{ inst.visao|linebreaksbr }}</p>
+    </article>
+  </div>
+</section>
+
+<section class="valores">
+  <div class="wrap">
+    <div class="head reveal">
+      <small>Valores</small>
+      <h2>O que guia o <span class="grad-txt">nosso trabalho</span></h2>
+    </div>
+    <div class="val-grid">
+      {% for titulo, texto in inst.lista_valores %}
+      <div class="val reveal">
+        <b class="val-n grad-txt">{{ forloop.counter|stringformat:"02d" }}</b>
+        {% if titulo %}<h3>{{ titulo }}</h3>{% endif %}
+        <p>{{ texto }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if produtos %}
+<section class="sobre-prod">
+  <div class="wrap reveal">
+    <p class="confiam-t">Produtos ApSoft</p>
+    <ul class="prod-tags">{% for p in produtos %}<li style="--c:{{ p.cor }}">{{ p.titulo }}</li>{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}
+
+<section class="pg-cta">
+  <div class="wrap pg-wrap reveal">
+    <h2>Vamos construir algo juntos?</h2>
+    <p>Conte sua ideia e receba uma proposta sem compromisso.</p>
+    <div class="cta">
+      <a href="{% url 'home' %}#contato" class="btn btn-p">Solicitar orçamento →</a>
+      <a href="{% url 'perguntas' %}" class="btn btn-o">Perguntas frequentes</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

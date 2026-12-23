@@ -1,0 +1,28 @@
+{% extends "site/base.html" %}
+{% block title %}Perguntas frequentes · ApSoft{% endblock %}
+{% block descricao %}Tire suas dúvidas sobre a ApSoft: como funciona o atendimento, prazos, valores, suporte e nossos sistemas.{% endblock %}
+{% block og_titulo %}Perguntas frequentes · ApSoft{% endblock %}
+{% block head_extra %}<script type="application/ld+json">{{ ld_json|safe }}</script>{% endblock %}
+{% block content %}
+<section class="pg-hero">
+  <div class="wrap pg-wrap reveal">
+    <small class="kick">Perguntas frequentes</small>
+    <h1>Tire suas <span class="grad-txt">dúvidas</span></h1>
+    <p>As respostas para o que mais nos perguntam. Não encontrou a sua? Fale com a gente.</p>
+  </div>
+</section>
+
+<section class="faq-pg">
+  <div class="wrap pg-wrap faq">
+    {% for f in faq %}
+    <details class="qa reveal"{% if forloop.first %} open{% endif %}><summary>{{ f.pergunta }}</summary><p>{{ f.resposta|linebreaksbr }}</p></details>
+    {% empty %}
+    <p class="doc-para">Em breve.</p>
+    {% endfor %}
+    <div class="faq-cta reveal">
+      <p>Ainda tem dúvidas?</p>
+      <a href="{% url 'home' %}#contato" class="btn btn-p">Falar com a ApSoft →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

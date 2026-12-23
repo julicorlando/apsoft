@@ -82,6 +82,73 @@ class SEO(Singleton):
         return [c.strip() for c in self.cidades.splitlines() if c.strip()]
 
 
+VALORES_PADRAO = """Foco no cliente: entendemos o negócio antes de escrever a primeira linha de código.
+Transparência: escopo, prazos e investimento claros do início ao fim.
+Qualidade: código limpo, testado e pensado para durar e evoluir.
+Entregas contínuas: versões funcionando em ciclos curtos, com o cliente acompanhando.
+Segurança e privacidade: dados protegidos e respeito à LGPD em tudo o que construímos.
+Aprender sempre: tecnologia muda rápido, e a gente evolui junto com ela."""
+
+
+class Institucional(Singleton):
+    sobre = models.TextField(
+        "quem somos",
+        default="A ApSoft é uma empresa de criação de software. Desenvolvemos sistemas web, sites, aplicativos e "
+                "plataformas SaaS para empresas que querem automatizar processos, vender mais e crescer com "
+                "tecnologia própria.\n"
+                "Além dos projetos sob medida, mantemos produtos próprios usados todos os dias por clínicas, "
+                "barbearias, restaurantes, comércios e indústrias: ApPlanner, ApFood, ApPdv, Axion Social, GEOP e "
+                "Talentos. Essa experiência com produto real é o que levamos para cada cliente.",
+        help_text="Cada parágrafo em uma linha.")
+    missao = models.TextField(
+        "missão",
+        default="Transformar a rotina das empresas em software simples, confiável e feito sob medida, para que nossos "
+                "clientes trabalhem melhor, vendam mais e cresçam com tecnologia própria.")
+    visao = models.TextField(
+        "visão",
+        default="Ser referência em desenvolvimento de sistemas e plataformas web, reconhecida pela qualidade das "
+                "entregas, pela proximidade com os clientes e por produtos que resolvem problemas reais.")
+    valores = models.TextField("valores", default=VALORES_PADRAO,
+                               help_text='Um por linha, no formato "Título: descrição".')
+    mostrar_regiao = models.BooleanField(
+        "mostrar a seção Região no site", default=False,
+        help_text="Exibe a seção de cidades atendidas na página inicial e o item Região no menu.")
+
+    class Meta:
+        verbose_name = verbose_name_plural = "sobre nós / páginas"
+
+    def __str__(self):
+        return "Sobre nós"
+
+    def paragrafos(self):
+        return [p.strip() for p in self.sobre.splitlines() if p.strip()]
+
+    def lista_valores(self):
+        itens = []
+        for linha in self.valores.splitlines():
+            if not linha.strip():
+                continue
+            titulo, _, texto = linha.partition(":")
+            titulo, texto = (titulo.strip(), texto.strip()) if texto.strip() else ("", titulo.strip())
+            itens.append((titulo, texto[:1].upper() + texto[1:]))
+        return itens
+
+
+class PerguntaFrequente(models.Model):
+    ordem = models.PositiveIntegerField(default=0)
+    pergunta = models.CharField(max_length=200)
+    resposta = models.TextField()
+    ativa = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["ordem", "id"]
+        verbose_name = "pergunta frequente"
+        verbose_name_plural = "perguntas frequentes"
+
+    def __str__(self):
+        return self.pergunta
+
+
 class ChecklistSEO(models.Model):
     ordem = models.PositiveIntegerField(default=0)
     item = models.CharField(max_length=160)

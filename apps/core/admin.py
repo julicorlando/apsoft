@@ -10,7 +10,7 @@ from unfold.admin import ModelAdmin
 from unfold.decorators import display
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
-from .models import SEO, ChecklistSEO, Empresa, TentativaLogin
+from .models import SEO, ChecklistSEO, Empresa, Institucional, PerguntaFrequente, TentativaLogin
 
 admin.site.unregister(User)
 admin.site.unregister(Group)
@@ -49,6 +49,21 @@ class EmpresaAdmin(SingletonAdmin):
         ("Pagamentos", {"fields": ["chave_pix", "dados_bancarios"]}),
         ("Padrões do orçamento", {"fields": ["condicoes_padrao", "validade_padrao_dias"]}),
     ]
+
+
+@admin.register(Institucional)
+class InstitucionalAdmin(SingletonAdmin):
+    fieldsets = [
+        ("Sobre nós (apsoft.dev.br/sobre)", {"fields": ["sobre", "missao", "visao", "valores"]}),
+        ("Seções da página inicial", {"fields": ["mostrar_regiao"]}),
+    ]
+
+
+@admin.register(PerguntaFrequente)
+class PerguntaFrequenteAdmin(ModelAdmin):
+    list_display = ["pergunta", "ordem", "ativa"]
+    list_editable = ["ordem", "ativa"]
+    search_fields = ["pergunta", "resposta"]
 
 
 @admin.register(SEO)

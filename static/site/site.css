@@ -287,3 +287,39 @@
 
   .contrato-texto .ctr-titulo{text-align:center;font-size:1.15rem;margin-bottom:18px}
   .contrato-texto .ctr-clausula{font-size:.98rem;color:var(--a2);margin:20px 0 6px}
+
+  /* Páginas internas: Sobre nós e Perguntas frequentes */
+  .reg-solo{grid-template-columns:1fr;max-width:860px}
+  .ct-faq{margin-top:22px;color:var(--mut);font-size:.92rem}
+  .ct-faq a{color:var(--a2);font-weight:600}
+  .pg-hero{padding:80px 0 40px;position:relative}
+  .pg-wrap{max-width:860px}
+  .pg-hero h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;margin:14px 0 22px}
+  .pg-hero p{color:var(--mut);font-size:1.08rem;margin-bottom:14px}
+  .pg-hero .stats{margin-top:34px}
+  .mv{padding:40px 0}
+  .mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .mv-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;position:relative;overflow:hidden}
+  .mv-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+  .mv-ic{font-size:1.8rem;display:block;margin-bottom:14px}
+  .mv-card h2{font-size:1.5rem;margin-bottom:12px}
+  .mv-card p{color:var(--mut);font-size:1.02rem}
+  .valores{padding-top:60px}
+  .val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .val{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;transition:border-color .3s,transform .3s}
+  .val:hover{border-color:rgba(124,92,255,.6);transform:translateY(-3px)}
+  .val-n{font-family:"Space Grotesk",sans-serif;font-size:1.5rem;display:block;margin-bottom:10px}
+  .val h3{font-size:1.1rem;margin-bottom:8px}
+  .val p{color:var(--mut);font-size:.93rem}
+  .sobre-prod{padding:20px 0 40px}
+  .prod-tags{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+  .prod-tags li{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:.9rem;box-shadow:inset 3px 0 0 var(--c)}
+  .pg-cta{text-align:center;padding:60px 0 100px}
+  .pg-cta h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:10px}
+  .pg-cta p{color:var(--mut);margin-bottom:24px}
+  .pg-cta .cta{justify-content:center}
+  .faq-pg{padding:10px 0 100px}
+  .faq-cta{margin-top:34px;text-align:center;padding:30px;border:1px dashed var(--line);border-radius:var(--r)}
+  .faq-cta p{font-weight:600;margin-bottom:14px}
+  @media (max-width:980px){.val-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:720px){.mv-grid,.val-grid{grid-template-columns:1fr}.pg-hero{padding:56px 0 24px}}

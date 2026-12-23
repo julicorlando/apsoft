@@ -121,25 +121,19 @@ projeto.<span class="f">deploy</span>(); <span class="c">// 🚀 no ar</span></p
   </div>
 </section>
 
+{% if inst.mostrar_regiao %}
 <section id="regiao">
-  <div class="wrap reg">
+  <div class="wrap reg reg-solo">
     <div class="reveal">
       <small class="kick">Atendimento em Pernambuco</small>
       <h2>Sistemas e sites em <span class="grad-txt">todo Pernambuco</span></h2>
-      <p>Somos uma empresa pernambucana de desenvolvimento de software. Criamos sistemas de gestão, sites profissionais, aplicativos, PDV, cardápio digital e sistemas de agendamento para comércios, clínicas, restaurantes, barbearias e indústrias de <b>todo Pernambuco</b> — da <b>Região Metropolitana do Recife</b> à <b>Zona da Mata</b>, <b>Agreste</b> e <b>Sertão</b>.</p>
-      <p>Atendimento presencial ou online para empresas de {{ cidades_texto }}.</p>
+      <p>Criamos sistemas de gestão, sites profissionais, aplicativos, PDV, cardápio digital e sistemas de agendamento para comércios, clínicas, restaurantes, barbearias e indústrias de <b>todo Pernambuco</b>, com atendimento presencial ou online.</p>
+      <p>Atendemos empresas de {{ cidades_texto }}.</p>
       <ul class="cities">{% for c in cidades %}<li>{{ c }}</li>{% endfor %}</ul>
-    </div>
-    <div class="faq reveal">
-      <h3>Perguntas frequentes</h3>
-        <details class="qa"><summary>A ApSoft desenvolve sistemas em Pernambuco?</summary><p>Sim. A ApSoft desenvolve sistemas web, sites, aplicativos e plataformas SaaS para empresas de Carpina, Recife e todo Pernambuco, com atendimento presencial ou online.</p></details>
-        <details class="qa"><summary>Quais cidades a ApSoft atende?</summary><p>Atendemos todo Pernambuco: Recife e Região Metropolitana, Carpina e a Zona da Mata, Caruaru e o Agreste, Petrolina e o Sertão. Projetos para outros estados são feitos 100% online.</p></details>
-        <details class="qa"><summary>Quanto custa criar um sistema ou site?</summary><p>O valor depende do escopo: número de telas, integrações (pagamentos, WhatsApp, Instagram) e se o sistema será por assinatura. Preencha o formulário de contato para receber um orçamento sem compromisso.</p></details>
-        <details class="qa"><summary>Vocês fazem sistema de agendamento, PDV e cardápio digital?</summary><p>Sim. Temos produtos prontos como o ApPlanner (agendamento para clínicas, barbearias e salões), o ApFood (PDV e cardápio digital para restaurantes) e o ApPdv (vendas e estoque para armazéns), além de sistemas sob medida.</p></details>
-        <details class="qa"><summary>Em quanto tempo o sistema fica pronto?</summary><p>Sites institucionais costumam ficar prontos em poucas semanas. Sistemas sob medida são entregues em etapas, com versões funcionando para você testar durante o desenvolvimento.</p></details>
     </div>
   </div>
 </section>
+{% endif %}
 
 <section id="contato">
   <div class="wrap">
@@ -157,6 +151,7 @@ projeto.<span class="f">deploy</span>(); <span class="c">// 🚀 no ar</span></p
           <span class="ig-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" class="dot"/></svg></span>
           <span><b>@apsoftofc</b><small>Siga a ApSoft no Instagram</small></span>
         </a>
+        <p class="ct-faq">Tem alguma dúvida? Veja as <a href="{% url 'perguntas' %}">perguntas frequentes</a>.</p>
       </div>
 
       <form id="form" novalidate>{% csrf_token %}

@@ -6,10 +6,34 @@ from django.core.files import File
 from django.core.management.base import BaseCommand
 
 from apps.comercial.models import ModeloContrato
-from apps.core.models import SEO, ChecklistSEO, Empresa
+from apps.core.models import SEO, ChecklistSEO, Empresa, Institucional, PerguntaFrequente
 from apps.vitrine.models import Produto, SiteCriado
 
 IMG = Path(settings.BASE_DIR) / "static" / "site" / "img"
+
+FAQ = [
+    ("O que a ApSoft faz?",
+     "Desenvolvemos sistemas web, sites, aplicativos e plataformas SaaS sob medida, além de manter produtos próprios "
+     "prontos para uso, como o ApPlanner, o ApFood, o ApPdv e o Axion Social."),
+    ("Como funciona o atendimento?",
+     "Atendemos de forma online, por videochamada, WhatsApp e Telegram, ou presencialmente quando o projeto pede. "
+     "Você acompanha cada etapa e testa versões funcionando durante o desenvolvimento."),
+    ("Quanto custa criar um sistema ou site?",
+     "O valor depende do escopo: número de telas, integrações (pagamentos, WhatsApp, Instagram) e se o sistema será "
+     "por assinatura. Preencha o formulário de contato para receber um orçamento sem compromisso."),
+    ("Vocês fazem sistema de agendamento, PDV e cardápio digital?",
+     "Sim. Temos o ApPlanner (agendamento para clínicas, barbearias e salões), o ApFood (PDV e cardápio digital para "
+     "restaurantes) e o ApPdv (vendas e estoque para armazéns e lojas), além de sistemas sob medida."),
+    ("Em quanto tempo o sistema fica pronto?",
+     "Sites institucionais costumam ficar prontos em poucas semanas. Sistemas sob medida são entregues em etapas, com "
+     "versões funcionando para você testar durante o desenvolvimento."),
+    ("Vocês dão suporte depois da entrega?",
+     "Sim. Cuidamos da publicação em nuvem, do treinamento da equipe e oferecemos planos de suporte e evolução para o "
+     "sistema continuar acompanhando o crescimento da sua empresa."),
+    ("Como recebo a proposta?",
+     "Depois de entender o projeto, enviamos a proposta com escopo, prazo e investimento. Você pode aprová-la online "
+     "pelo link, em PDF, por e-mail ou pelo WhatsApp, como preferir."),
+]
 
 PRODUTOS = [
     dict(titulo="ApPlanner Saúde", categoria="Saúde · Clínicas", cor="#2563EB", img="applanner-saude",
@@ -147,6 +171,12 @@ class Command(BaseCommand):
     def handle(self, *args, **opts):
         Empresa.atual()
         SEO.atual()
+        Institucional.atual()
+
+        if not PerguntaFrequente.objects.exists():
+            for i, (q, a) in enumerate(FAQ):
+                PerguntaFrequente.objects.create(ordem=i + 1, pergunta=q, resposta=a)
+            self.stdout.write("✓ perguntas frequentes")
 
         if not ChecklistSEO.objects.exists():
             for i, (item, como, link) in enumerate(CHECKLIST):

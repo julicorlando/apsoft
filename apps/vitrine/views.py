@@ -10,32 +10,13 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from apps.core.middleware import ip_cliente
-from apps.core.models import SEO, Empresa
+from apps.core.models import SEO, Empresa, Institucional, PerguntaFrequente
 from apps.core.telegram import avisar, esc
 from apps.crm.models import Lead
 
 from .models import Parceiro, Produto, SiteCriado
 
-FAQ = [
-    ("A ApSoft desenvolve sistemas em Pernambuco?",
-     "Sim. A ApSoft desenvolve sistemas web, sites, aplicativos e plataformas SaaS para empresas de Carpina, Recife e "
-     "todo Pernambuco, com atendimento presencial ou online."),
-    ("Quais cidades a ApSoft atende?",
-     "Atendemos todo Pernambuco: Recife e Região Metropolitana, Carpina e a Zona da Mata, Caruaru e o Agreste, "
-     "Petrolina e o Sertão. Projetos para outros estados são feitos 100% online."),
-    ("Quanto custa criar um sistema ou site?",
-     "O valor depende do escopo: número de telas, integrações (pagamentos, WhatsApp, Instagram) e se o sistema será por "
-     "assinatura. Preencha o formulário de contato para receber um orçamento sem compromisso."),
-    ("Vocês fazem sistema de agendamento, PDV e cardápio digital?",
-     "Sim. Temos produtos prontos como o ApPlanner (agendamento para clínicas, barbearias e salões), o ApFood (PDV e "
-     "cardápio digital para restaurantes) e o ApPdv (vendas e estoque para armazéns), além de sistemas sob medida."),
-    ("Em quanto tempo o sistema fica pronto?",
-     "Sites institucionais costumam ficar prontos em poucas semanas. Sistemas sob medida são entregues em etapas, com "
-     "versões funcionando para você testar durante o desenvolvimento."),
-]
-
-
-def _dados_estruturados(seo, empresa, cidades):
+def _dados_estruturados(seo, empresa, cidades, mostrar_regiao):
     url = settings.SITE_URL + "/"
     same_as = [f"https://www.instagram.com/{empresa.instagram}/"] if empresa.instagram else []
     if seo.perfil_google_url:
@@ -45,21 +26,23 @@ def _dados_estruturados(seo, empresa, cidades):
         "name": empresa.nome, "description": seo.descricao, "url": url,
         "logo": settings.SITE_URL + static("site/logo.png"), "image": settings.SITE_URL + static("site/og-image.png"),
         "address": {"@type": "PostalAddress", "addressRegion": empresa.uf or "PE", "addressCountry": "BR"},
-        "areaServed": [{"@type": "City", "name": f"{c}, PE"} for c in cidades] + [{"@type": "State", "name": "Pernambuco"}],
+        "areaServed": ([{"@type": "City", "name": f"{c}, PE"} for c in cidades] if mostrar_regiao else [])
+                      + [{"@type": "State", "name": "Pernambuco"}],
         "sameAs": same_as,
         "knowsAbout": ["Desenvolvimento de sistemas", "Criação de sites", "Aplicativos", "SaaS", "Sistema de agendamento",
                        "PDV", "Cardápio digital", "Automação", "Integração com WhatsApp e Instagram"],
     }, {
         "@context": "https://schema.org", "@type": "WebSite", "name": empresa.nome, "url": url, "inLanguage": "pt-BR",
-    }, {
-        "@context": "https://schema.org", "@type": "FAQPage",
-        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ],
     }]
     return json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
 
 
+def _ld(dados):
+    return json.dumps(dados, ensure_ascii=False).replace("</", "<\\/")
+
+
 def home(request):
-    seo, empresa = SEO.atual(), Empresa.atual()
+    seo, empresa, inst = SEO.atual(), Empresa.atual(), Institucional.atual()
     cidades = seo.lista_cidades()
     produtos = Produto.objects.exclude(status=Produto.Status.OCULTO)
     sites = SiteCriado.objects.filter(ativo=True)
@@ -69,10 +52,38 @@ def home(request):
         "parceiros": Parceiro.objects.filter(ativo=True).exclude(logo=""),
         "cidades": cidades,
         "cidades_texto": (", ".join(cidades[:-1]) + " e " + cidades[-1]) if len(cidades) > 1 else "".join(cidades),
-        "faq": FAQ,
-        "ld_json": _dados_estruturados(seo, empresa, cidades),
-        "total_projetos": max(10, produtos.filter(status=Produto.Status.ATIVO).count() + sites.count()),
+        "ld_json": _dados_estruturados(seo, empresa, cidades, inst.mostrar_regiao),
+        "total_projetos": _total_projetos(),
     })
+
+
+def _total_projetos():
+    produtos = Produto.objects.filter(status=Produto.Status.ATIVO).count()
+    return max(10, produtos + SiteCriado.objects.filter(ativo=True).count())
+
+
+def sobre(request):
+    inst, empresa = Institucional.atual(), Empresa.atual()
+    ld = {
+        "@context": "https://schema.org", "@type": "AboutPage", "name": f"Sobre a {empresa.nome}",
+        "url": settings.SITE_URL + request.path, "inLanguage": "pt-BR",
+        "about": {"@type": "Organization", "name": empresa.nome, "url": settings.SITE_URL + "/",
+                  "logo": settings.SITE_URL + static("site/logo.png"), "description": inst.missao},
+    }
+    return render(request, "site/sobre.html", {
+        "inst": inst, "total_projetos": _total_projetos(),
+        "produtos": Produto.objects.filter(status=Produto.Status.ATIVO)[:6], "ld_json": _ld(ld),
+    })
+
+
+def perguntas(request):
+    faq = list(PerguntaFrequente.objects.filter(ativa=True))
+    ld = {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": f.pergunta,
+                        "acceptedAnswer": {"@type": "Answer", "text": f.resposta}} for f in faq],
+    }
+    return render(request, "site/perguntas.html", {"faq": faq, "ld_json": _ld(ld)})
 
 
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")

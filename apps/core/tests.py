@@ -30,6 +30,23 @@ class FluxosTest(TestCase):
             self.assertEqual(self.site.get(url).status_code, 200, url)
         self.assertEqual(self.site.get("/naoexiste").status_code, 404)
 
+    def test_sobre_faq_e_regiao_oculta(self):
+        from django.core.management import call_command
+        from apps.core.models import Institucional
+        call_command("seed_inicial", verbosity=0)
+        sobre = self.site.get("/sobre/").content.decode()
+        self.assertIn("Missão", sobre); self.assertIn("Visão", sobre); self.assertIn("Transparência", sobre)
+        faq = self.site.get("/perguntas-frequentes/").content.decode()
+        self.assertIn("FAQPage", faq)
+        for termo in ["Pernambuco", "Carpina", "Recife"]:
+            self.assertNotIn(termo, faq.split("<main>")[1].split("</main>")[0])
+        home = self.site.get("/").content.decode()
+        self.assertNotIn('id="regiao"', home); self.assertNotIn("#regiao", home)
+        inst = Institucional.atual(); inst.mostrar_regiao = True; inst.save()
+        home = self.site.get("/").content.decode()
+        self.assertIn('id="regiao"', home); self.assertIn("#regiao", home)
+        self.assertIn("/sobre/", self.site.get("/sitemap.xml").content.decode())
+
     def test_painel_exige_login(self):
         r = Client(HTTP_HOST="admin.apsoft.dev.br").get("/")
         self.assertEqual(r.status_code, 302)
