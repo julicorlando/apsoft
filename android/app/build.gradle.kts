@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -9,7 +11,7 @@ plugins {
 val ksBase64 = System.getenv("ANDROID_KEYSTORE_BASE64")
 val ksFile = if (!ksBase64.isNullOrBlank()) {
     File(layout.buildDirectory.get().asFile, "release.jks").also {
-        it.parentFile.mkdirs(); it.writeBytes(java.util.Base64.getDecoder().decode(ksBase64.trim()))
+        it.parentFile.mkdirs(); it.writeBytes(Base64.getDecoder().decode(ksBase64.trim()))
     }
 } else file("keystore/apsoft-debug.jks")
 
