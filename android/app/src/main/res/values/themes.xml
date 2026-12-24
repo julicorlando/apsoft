@@ -1,0 +1,17 @@
+<resources>
+    <style name="Theme.ApSoft" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/roxo</item>
+        <item name="colorAccent">@color/ciano</item>
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:statusBarColor">@color/fundo</item>
+        <item name="android:navigationBarColor">@color/fundo</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.ApSoft.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/fundo</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/roxo</item>
+        <item name="postSplashScreenTheme">@style/Theme.ApSoft</item>
+    </style>
+</resources>

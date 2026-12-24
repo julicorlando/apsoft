@@ -1,0 +1,8 @@
+<resources>
+    <color name="fundo">#0B1020</color>
+    <color name="card">#141C33</color>
+    <color name="roxo">#7C5CFF</color>
+    <color name="ciano">#22D3EE</color>
+    <color name="texto">#E8ECF8</color>
+    <color name="texto_mudo">#97A1C0</color>
+</resources>

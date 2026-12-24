@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">ApSoft Admin</string>
+    <string name="sem_conexao_titulo">Sem conexão</string>
+    <string name="sem_conexao_texto">Não foi possível abrir o painel. Verifique sua internet e tente novamente.</string>
+    <string name="tentar_novamente">Tentar novamente</string>
+    <string name="baixando">Baixando %1$s…</string>
+    <string name="sem_app">Nenhum app encontrado para abrir este link.</string>
+</resources>
