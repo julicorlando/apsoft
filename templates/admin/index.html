@@ -16,6 +16,9 @@
       <a href="{{ links.novo_lead }}" class="dash-btn"><span class="material-symbols-outlined">person_add</span>Lead</a>
       <a href="{{ links.novo_lanc }}" class="dash-btn"><span class="material-symbols-outlined">payments</span>Lançamento</a>
       <a href="{{ links.nova_logo }}" class="dash-btn"><span class="material-symbols-outlined">verified</span>Logo de cliente</a>
+      {% with ua=request.META.HTTP_USER_AGENT|default:"" %}{% if "ApSoftAdmin" not in ua %}
+      <a href="https://github.com/julicorlando/apsoft/releases/download/android/ApSoft-Admin.apk" class="dash-btn" target="_blank" rel="noopener"><span class="material-symbols-outlined">android</span>App Android</a>
+      {% endif %}{% endwith %}
     </div>
   </div>
 
