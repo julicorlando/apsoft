@@ -1,0 +1,6 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+{% block title %}Enviar cartão de Natal | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'painel/cartoes.css' %}">{% endblock %}
+{% block content %}{% include "admin/cartoes/_compositor.html" %}<script src="{% static 'painel/cartoes.js' %}"></script>{% endblock %}

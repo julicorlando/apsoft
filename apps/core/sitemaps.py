@@ -7,7 +7,7 @@ class Paginas(Sitemap):
     changefreq = "weekly"
 
     def items(self):
-        return ["home", "sobre", "perguntas", "talentos:inicio", "talentos:vagas", "talentos:cadastro"]
+        return ["home", "sobre", "perguntas", "privacidade", "termos", "talentos:inicio", "talentos:vagas", "talentos:cadastro"]
 
     def location(self, item):
         return reverse(item)

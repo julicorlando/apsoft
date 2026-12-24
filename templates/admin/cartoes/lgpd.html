@@ -1,0 +1,14 @@
+{% extends 'admin/base.html' %}{% load static %}
+{% block title %}Registro LGPD | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<style>.rl{max-width:760px;line-height:1.65}.rl h2{font-size:1.15rem;font-weight:700;margin:26px 0 8px}.rl li{margin:0 0 6px 18px;list-style:disc}.rl p{margin-bottom:8px}.rl .falta{border:1px solid #d97706;border-radius:10px;padding:12px 16px}</style>{% endblock %}
+{% block content %}<div class="rl">
+{% if not empresa.razao_social or not empresa.cnpj %}<p class="falta"><b>Falta preencher a razão social ou o CNPJ.</b> Eles aparecem na Política e nos Termos. <a href="{% url 'admin:core_empresa_changelist' %}" style="text-decoration:underline">Abrir dados da empresa</a></p>{% endif %}
+<p>Documento interno: registro simplificado das operações dos cartões e avaliação do legítimo interesse. Peça a revisão de um advogado.</p>
+<h2>Operação de tratamento</h2>
+<ul><li><b>Atividade:</b> criação e envio de cartões comemorativos com jogo e ranking.</li><li><b>Titulares:</b> quem envia, quem recebe e quem joga.</li><li><b>Dados:</b> nome, mensagem, assinatura, IP, data e hora, pontos e apelido. Sem telefone.</li><li><b>Guarda:</b> IP por cerca de 6 meses; cartão por 12 meses; pedidos por até 5 anos. A limpeza roda todo dia.</li><li><b>Operadores:</b> hospedagem, Cloudflare e Telegram.</li><li><b>Segurança:</b> HTTPS, link aleatório, painel com senha, bloqueio de tentativas, limite por IP, filtro de links e telefones.</li></ul>
+<h2>Legítimo interesse (teste de balanceamento)</h2>
+<ul><li><b>Finalidade:</b> entregar o cartão a quem recebe e medir aberturas e compartilhamentos.</li><li><b>Necessidade:</b> só o primeiro nome basta; não se pede contato; nada vai para anúncios.</li><li><b>Expectativa:</b> quem recebe um cartão espera ver o próprio nome. O registro é avisado na tela, antes de abrir.</li><li><b>Proteção:</b> denúncia, exclusão, prazo curto e nome no ranking só com consentimento.</li><li><b>Conclusão:</b> impacto baixo. Refazer se entrarem novos dados ou finalidades.</li></ul>
+<h2>Rotina</h2>
+<ul><li>Os links expiram na data da campanha. Ranking e registros continuam no painel até completar os prazos de guarda.</li><li>O cartão pode ser aberto por crianças: peça ao advogado para avaliar o ECA Digital (Lei 15.211/2025). O jogo não tem compras, prêmios, anúncios nem conversa.</li><li>Veja os <a href="{% url 'admin:cartoes_solicitacao_changelist' %}" style="text-decoration:underline">pedidos e denúncias</a> todos os dias enquanto a campanha estiver no ar.</li><li>Denúncia grave: tire o cartão do ar primeiro e analise depois. Registre o que foi feito.</li><li>Vazamento ou invasão: guarde as provas, troque as senhas e procure um advogado no mesmo dia para avaliar o aviso à ANPD.</li><li>Mudou os Termos ou a Política? Atualize também a versão gravada no aceite.</li></ul>
+</div>{% endblock %}

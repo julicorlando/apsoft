@@ -1,0 +1,19 @@
+{% extends "site/base.html" %}
+{% block title %}Política de Privacidade · ApSoft{% endblock %}
+{% block descricao %}Como a ApSoft usa e protege dados pessoais no site e nos cartões comemorativos, e como pedir acesso ou exclusão.{% endblock %}
+{% block og_titulo %}Política de Privacidade · ApSoft{% endblock %}
+{% block content %}
+<section class="pg-hero"><div class="wrap pg-wrap"><h1>Política de Privacidade</h1></div></section>
+<section><div class="wrap pg-wrap legal">
+  {% include "legal/_privacidade.html" %}
+  <h2 id="pedido">Faça um pedido ou uma denúncia</h2>
+  {% if protocolo %}<p class="aviso success" role="status">Recebemos o seu pedido. Protocolo: <b>{{ protocolo }}</b>. Responderemos pelo contato que você informou.</p>{% else %}
+  <form method="post" action="{% url 'privacidade' %}#pedido" class="legal-form">{% csrf_token %}
+    {% for e in form.non_field_errors %}<p class="aviso error">{{ e }}</p>{% endfor %}
+    {% if cartao %}<input type="hidden" name="cartao" value="{{ cartao.token }}"><p>Sobre o cartão enviado para <b>{{ cartao.nome }}</b>.</p>{% endif %}
+    {% for f in form %}<label for="{{ f.id_for_label }}">{{ f.label|capfirst }}</label>{{ f }}{% for e in f.errors %}<small class="erro">{{ e }}</small>{% endfor %}{% endfor %}
+    <input name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button class="btn btn-p">Enviar pedido</button>
+  </form>{% endif %}
+</div></section>
+{% endblock %}

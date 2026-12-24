@@ -1,0 +1,53 @@
+<div class="ct" id="ct" data-criar="{% url 'admin:cartoes_cartao_criar' %}" data-subir="{% url 'admin:cartoes_cartao_subir_video' %}">
+  <form id="ct-form" autocomplete="off">{% csrf_token %}
+    <h2>Para quem é o cartão?</h2>
+    <div class="ct-linha">
+      <label for="ct-nome">Nome da pessoa</label>
+      <input id="ct-nome" maxlength="60" placeholder="Ex.: Maria" required>
+    </div>
+    <div class="ct-contatos">
+      <button type="button" class="ct-btn" id="ct-agenda" hidden>Escolher na agenda do celular</button>
+      <p id="ct-dica">Ao enviar, o WhatsApp abre com os seus contatos para você escolher quem recebe.</p>
+      <ul id="ct-fila" hidden></ul>
+    </div>
+
+    <h2>Mensagem dentro do cartão</h2>
+    <div class="ct-modelos" role="group" aria-label="Modelos de mensagem">
+      <button type="button" data-m="amigo">Amigos</button><button type="button" data-m="familia">Família</button><button type="button" data-m="cliente">Clientes</button>
+    </div>
+    <div class="ct-linha">
+      <label for="ct-msg">Texto <span>({nome} vira o nome da pessoa)</span></label>
+      <textarea id="ct-msg" rows="6" maxlength="1200" required></textarea>
+    </div>
+    <div class="ct-linha">
+      <label for="ct-de">Assinatura</label>
+      <input id="ct-de" maxlength="60" value="ApSoft" required>
+    </div>
+
+    <h2>Vídeo</h2>
+    <div class="ct-linha">
+      <label for="ct-video">Qual vídeo a pessoa vai ver</label>
+      <select id="ct-video">
+        <option value="" data-url="{{ video_padrao }}">Natal e Ano Novo da ApSoft (24 s)</option>
+        {% for v in videos %}<option value="{{ v.pk }}" data-url="{{ v.arquivo.url }}">{{ v.titulo }}</option>{% endfor %}
+      </select>
+    </div>
+    <label class="ct-btn" for="ct-arquivo">Usar um vídeo meu</label>
+    <input type="file" id="ct-arquivo" accept="video/mp4,video/webm">
+    <progress id="ct-prog" max="100" value="0" hidden></progress>
+
+    <h2>Convite no WhatsApp</h2>
+    <div class="ct-linha">
+      <label for="ct-convite">Texto que vai junto com o link</label>
+      <textarea id="ct-convite" rows="3" maxlength="400" required></textarea>
+    </div>
+    {% if campanha %}<p class="ct-validade">{% if campanha.valida_ate < hoje %}<b>Os links expiraram em {{ campanha.valida_ate|date:"d/m/Y" }}.</b> Reative antes de enviar.{% else %}Os links funcionam até {{ campanha.valida_ate|date:"d/m/Y" }}.{% endif %} <a href="{% url 'admin:cartoes_campanha_changelist' %}">Mudar a data</a></p>{% endif %}
+    <p id="ct-aviso" role="status"></p>
+    <button class="ct-enviar" id="ct-enviar">Enviar pelo WhatsApp</button>
+  </form>
+
+  <div class="ct-previa">
+    <h2>O que a pessoa recebe</h2>
+    <iframe id="ct-frame" src="{{ previa_url }}" title="Prévia do cartão" allow="autoplay"></iframe>
+  </div>
+</div>

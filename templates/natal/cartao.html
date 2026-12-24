@@ -1,0 +1,110 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ cartao.nome }}, um cartão de Natal para você</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3a0a24">
+<meta property="og:title" content="{{ cartao.nome }}, um cartão de Natal para você">
+<meta property="og:description" content="Tem um vídeo, uma mensagem e um jogo esperando aqui dentro.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ SITE_URL }}{% static 'natal/link.jpg' %}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="{% static 'site/favicon.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'natal/cartao.css' %}">
+</head>
+<body data-base="{{ base_url }}"{% if previa %} data-previa{% endif %}{% if cartao.video_id %} data-proprio{% endif %}>
+
+<section id="abertura" style="--capa:url({% static 'natal/capa.jpg' %})">
+  <h1><span data-nome>{{ cartao.nome }}</span>, tem um presente para você</h1>
+  <button id="abrir" type="button" aria-label="Abrir o presente">
+    <svg viewBox="0 0 220 220" aria-hidden="true">
+      <ellipse cx="110" cy="204" rx="88" ry="10" fill="#2a0618" opacity=".35"/>
+      <rect x="32" y="96" width="156" height="106" rx="6" fill="#c81e45"/><rect x="94" y="96" width="32" height="106" fill="#ffd34d"/><rect x="32" y="96" width="156" height="12" fill="#8f1030" opacity=".55"/>
+      <g class="tampa"><rect x="22" y="66" width="176" height="36" rx="6" fill="#e02a52"/><rect x="92" y="66" width="36" height="36" fill="#ffd34d"/>
+      <path d="M110 66C84 66 52 54 58 34s44-6 52 32M110 66c26 0 58-12 52-32s-44-6-52 32" fill="none" stroke="#ffd34d" stroke-width="13" stroke-linejoin="round"/><circle cx="110" cy="64" r="11" fill="#ffe89a"/></g>
+    </svg>
+    <span class="botao">Abrir presente</span>
+  </button>
+  <p>De <b data-de>{{ cartao.remetente }}</b></p>
+  <p class="miudo">Cartão criado em <a href="https://apsoft.dev.br" target="_blank" rel="noopener">apsoft.dev.br</a>. Ao abrir, registramos data, hora e IP. <a href="{{ SITE_URL }}/privacidade/" target="_blank" rel="noopener">Privacidade</a></p>
+</section>
+
+<main id="cartao" hidden>
+  <section id="video" class="palco">
+    <video id="v" playsinline preload="auto" poster="{% static 'natal/capa.jpg' %}" src="{{ video_url }}"></video>
+    <div class="fala" id="fala" aria-live="polite"></div>
+    <span class="marca">apsoft.dev.br</span>
+    <div class="controles">
+      <button type="button" id="tocar">Pausar</button>
+      <button type="button" id="som">Tirar o som</button>
+      <a href="#mensagem">Ler mensagem</a>
+    </div>
+  </section>
+
+  <section id="mensagem">
+    <h2>Feliz Natal, <span data-nome>{{ cartao.nome }}</span>!</h2>
+    <div class="texto" data-mensagem>{{ mensagem }}</div>
+    <p class="assina">Com carinho,<br><b data-de>{{ cartao.remetente }}</b></p>
+    <a class="botao rubi" href="#enviar">Mandar um cartão também</a>
+  </section>
+
+  <section id="jogo">
+    <h2>Da ceia à virada</h2>
+    <p class="regra">Dois minijogos em um minuto: encha o saco de presentes e depois solte os fogos.</p>
+    <div class="tela">
+      <canvas id="g" width="400" height="600" tabindex="0" aria-label="Mini jogo de Natal e Ano Novo"></canvas>
+      <div id="painel-jogo">
+        <h3 id="jt">Pronto para jogar?</h3>
+        <ul id="regras">
+          <li><b>Natal:</b> arraste o saco e pegue presentes e estrelas. Fuja do carvão.</li>
+          <li><b>Ano Novo:</b> toque nos foguetes. Quanto mais alto, mais pontos.</li>
+        </ul>
+        <p id="jr" hidden></p>
+        <button type="button" class="botao" id="jogar">Jogar</button>
+        <a id="desafiar" class="botao claro" target="_blank" rel="noopener" hidden>Mandar minha pontuação</a>
+      </div>
+    </div>
+    <form id="entrar" hidden>
+      <label for="apelido">Seu nome no ranking</label>
+      <div><input id="apelido" maxlength="20" required><button class="botao">Entrar no ranking</button></div>
+      <p class="miudo">Todos que jogam veem só este nome e os seus pontos. Seu contato não aparece.</p>
+    </form>
+    <div id="ranking">
+      <h3>Quem está na frente{% if previa %} <small>(nomes de exemplo)</small>{% endif %}</h3>
+      <ol id="lista"></ol>
+      <button type="button" id="sair" hidden>Tirar meu nome do ranking</button>
+    </div>
+  </section>
+
+  <section id="enviar">
+    <h2>Mande um cartão também</h2>
+    <p>É de graça: escreva dois nomes e escolha o contato no WhatsApp.</p>
+    <form id="novo">
+      <label for="n-nome">Para quem</label><input id="n-nome" name="nome" maxlength="60" autocomplete="off" required>
+      <label for="n-de">Seu nome</label><input id="n-de" name="remetente" maxlength="60" autocomplete="name" required>
+      <details><summary>Mudar a mensagem</summary><textarea id="n-msg" name="mensagem" rows="5" maxlength="1200" aria-label="Mensagem">{nome}, que o seu Natal seja leve, com gente querida por perto, e que 2027 chegue com saúde e bons motivos para comemorar.</textarea></details>
+      <input name="site" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="aceite" value="on">
+      <p class="miudo">Ao enviar, você confirma que tem 18 anos ou está com seu responsável e aceita os <a href="{{ SITE_URL }}/termos/" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="{{ SITE_URL }}/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+      <button class="botao" id="n-criar">Enviar pelo WhatsApp</button>
+      <p id="n-aviso" role="status"></p>
+    </form>
+    <div id="pronto" hidden>
+      <h3>Cartão pronto!</h3>
+      <a class="botao" id="p-zap" target="_blank" rel="noopener">Abrir o WhatsApp</a>
+      <button type="button" class="botao claro" id="p-copiar">Copiar o link</button>
+      <a id="p-ver" target="_blank" rel="noopener">Ver como ficou</a>
+      <button type="button" id="p-outro">Criar para outra pessoa</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Boas festas! Cartão criado pela <a href="https://apsoft.dev.br" target="_blank" rel="noopener">ApSoft</a><br><b>apsoft.dev.br</b> · @apsoftofc</p>
+    <p><a href="{{ SITE_URL }}/privacidade/" target="_blank" rel="noopener">Privacidade</a> <a href="{{ SITE_URL }}/termos/" target="_blank" rel="noopener">Termos de uso</a> <a href="{{ SITE_URL }}/privacidade/?cartao={{ cartao.token }}#pedido" target="_blank" rel="noopener">Denunciar este cartão</a></p>
+  </footer>
+</main>
+{{ ranking|json_script:"dados-ranking" }}
+<script src="{% static 'natal/cartao.js' %}"></script>
+</body>
+</html>

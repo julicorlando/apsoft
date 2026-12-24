@@ -67,6 +67,7 @@ INSTALLED_APPS = [
     "apps.projetos",
     "apps.financeiro",
     "apps.talentos",
+    "apps.cartoes",
 ]
 
 MIDDLEWARE = [
@@ -240,6 +241,16 @@ UNFOLD = {
             ]},
             {"title": "Atendimento", "separator": True, "items": [
                 _link("Conversas no Telegram", "forum", "admin:crm_conversatelegram_changelist"),
+            ]},
+            {"title": "Relacionamento", "separator": True, "items": [
+                _link("Enviar cartão de Natal", "featured_seasonal_and_gifts", "admin:cartoes_cartao_enviar"),
+                _link("Cartões enviados", "mark_email_read", "admin:cartoes_cartao_changelist"),
+                _link("Ranking do jogo", "trophy", "admin:cartoes_ranking_changelist"),
+                _link("Validade dos links", "event_available", "admin:cartoes_campanha_changelist"),
+                _link("Aberturas e compartilhamentos", "query_stats", "admin:cartoes_eventocartao_changelist"),
+                _link("Pedidos e denúncias", "shield_person", "admin:cartoes_solicitacao_changelist"),
+                _link("Registro LGPD", "policy", "admin:cartoes_cartao_lgpd"),
+                _link("Vídeos dos cartões", "movie", "admin:cartoes_videocartao_changelist"),
             ]},
             {"title": "Acesso", "separator": True, "items": [
                 _link("Usuários", "manage_accounts", "admin:auth_user_changelist"),

@@ -323,3 +323,9 @@
   .faq-cta p{font-weight:600;margin-bottom:14px}
   @media (max-width:980px){.val-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:720px){.mv-grid,.val-grid{grid-template-columns:1fr}.pg-hero{padding:56px 0 24px}}
+
+/* Privacidade e termos */
+.legal{padding-bottom:90px;line-height:1.7}.legal h2{font-size:1.45rem;margin:40px 0 12px}.legal h3{font-size:1.08rem;margin:22px 0 8px}
+.legal p{margin-bottom:12px}.legal ul{margin:0 0 14px;padding-left:22px;list-style:disc}.legal li{margin-bottom:7px}.legal a:not(.btn){text-decoration:underline;color:var(--a2)}
+.legal-form{display:grid;gap:8px}.legal-form label{font-weight:600;margin-top:8px}.legal-form .btn{margin-top:12px}
+.legal h2{scroll-margin-top:90px}

@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.safestring import mark_safe
 from django.utils import timezone
 
 from .models import AREAS, Candidato
@@ -10,8 +11,9 @@ MAX_MB = 5
 class CandidatoForm(forms.ModelForm):
     consentimento = forms.BooleanField(
         required=True,
-        label="Autorizo a ApSoft a armazenar meus dados e currículo para processos seletivos, conforme a LGPD. "
-              "Posso pedir a exclusão a qualquer momento.")
+        label=mark_safe("Autorizo a ApSoft a armazenar meus dados e currículo para processos seletivos, conforme a LGPD. "
+              "Posso pedir a exclusão a qualquer momento. "
+                        '<a href="/privacidade/" target="_blank" style="text-decoration:underline">Política de Privacidade</a>'))
     site = forms.CharField(required=False, widget=forms.TextInput(attrs={"class": "hp", "tabindex": "-1", "autocomplete": "off"}))
 
     class Meta:
