@@ -8,8 +8,10 @@ plugins {
 // Assinatura: usa a chave do repositório (secrets ANDROID_KEYSTORE_*) quando existir;
 // senão, usa a chave de depuração versionada em app/keystore (mesma chave em todo build,
 // para o app poder ser atualizado por cima sem desinstalar).
-val ksBase64 = System.getenv("ANDROID_KEYSTORE_BASE64")
-val ksFile = if (!ksBase64.isNullOrBlank()) {
+fun env(nome: String): String? = System.getenv(nome)?.takeIf { it.isNotBlank() }
+
+val ksBase64 = env("ANDROID_KEYSTORE_BASE64")
+val ksFile = if (ksBase64 != null) {
     File(layout.buildDirectory.get().asFile, "release.jks").also {
         it.parentFile.mkdirs(); it.writeBytes(Base64.getDecoder().decode(ksBase64.trim()))
     }
@@ -23,8 +25,8 @@ android {
         applicationId = "dev.apsoft.admin"
         minSdk = 26
         targetSdk = 35
-        versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
-        versionName = "1.0.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"
+        versionCode = (env("GITHUB_RUN_NUMBER") ?: "1").toInt()
+        versionName = "1.0.${env("GITHUB_RUN_NUMBER") ?: "0"}"
         buildConfigField("String", "PAINEL_URL", "\"https://admin.apsoft.dev.br/\"")
         buildConfigField("String", "PAINEL_HOST", "\"admin.apsoft.dev.br\"")
     }
@@ -32,9 +34,9 @@ android {
     signingConfigs {
         create("apsoft") {
             storeFile = ksFile
-            storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: "android"
-            keyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: "androiddebugkey"
-            keyPassword = System.getenv("ANDROID_KEY_PASSWORD") ?: "android"
+            storePassword = env("ANDROID_KEYSTORE_PASSWORD") ?: "android"
+            keyAlias = env("ANDROID_KEY_ALIAS") ?: "androiddebugkey"
+            keyPassword = env("ANDROID_KEY_PASSWORD") ?: "android"
         }
     }
 
