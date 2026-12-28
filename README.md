@@ -17,6 +17,7 @@ Django 5 + PostgreSQL. Um único sistema serve:
 | Site | Empresas que confiam (logo com **fundo removido automaticamente**), produtos e sites do portfólio. |
 | SEO | Título/descrição com prévia do Google, cidades atendidas, verificação do Search Console/Bing, GA4, sitemap e robots automáticos, checklist do Google. |
 | Banco de Talentos | Vagas, cadastro de currículo (PDF/Word validado), candidaturas, triagem. Currículos ficam **privados** (só abrem logado no painel). |
+| ApBlock | Números bloqueados pelo app ApBlock. O que você marca como “Bloqueado por ApSoft” vai para a lista que os celulares baixam. API em `/api/apblock/`. |
 
 ## Variáveis de ambiente
 Veja `.env.example`. Mínimo em produção: `DATABASE_URL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.

@@ -68,6 +68,7 @@ INSTALLED_APPS = [
     "apps.financeiro",
     "apps.talentos",
     "apps.cartoes",
+    "apps.apblock",
 ]
 
 MIDDLEWARE = [
@@ -251,6 +252,11 @@ UNFOLD = {
                 _link("Pedidos e denúncias", "shield_person", "admin:cartoes_solicitacao_changelist"),
                 _link("Registro LGPD", "policy", "admin:cartoes_cartao_lgpd"),
                 _link("Vídeos dos cartões", "movie", "admin:cartoes_videocartao_changelist"),
+            ]},
+            {"title": "ApBlock", "separator": True, "items": [
+                _link("Números que ligaram", "phone_disabled", "admin:apblock_numero_changelist"),
+                _link("Ligações bloqueadas", "call_log", "admin:apblock_ligacao_changelist"),
+                _link("Aparelhos", "smartphone", "admin:apblock_aparelho_changelist"),
             ]},
             {"title": "Acesso", "separator": True, "items": [
                 _link("Usuários", "manage_accounts", "admin:auth_user_changelist"),

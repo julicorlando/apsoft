@@ -79,3 +79,6 @@
 .fin-nota { opacity: .55; font-size: .75rem; margin-bottom: 14px; }
 .resumo-cliente a { color: var(--ap1); font-weight: 600; }
 @media (max-width: 800px) { .fin-resumo { grid-template-columns: 1fr 1fr; } }
+
+/* ApBlock: situação legível no celular */
+select[name^="form-"][name$="-situacao"]{min-width:12.5rem}
