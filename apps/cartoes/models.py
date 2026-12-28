@@ -14,7 +14,7 @@ from apps.core.models import Singleton
 from .temas import TEMAS
 
 # Mude a versão sempre que alterar os Termos ou a Política: ela fica gravada no aceite.
-VERSAO_TERMOS = "2026-12-28"
+VERSAO_TERMOS = "2026-12-28b"
 PONTOS_MAX = 2000
 
 _LINK = re.compile(r"https?:|www\.|@|\b[\w-]+\.(com|net|org|br|app|link|me|ly|io|xyz|site|online|info|shop|store|gg)\b|(\d[\s().-]*){7,}", re.I)
