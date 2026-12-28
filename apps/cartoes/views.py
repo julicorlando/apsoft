@@ -16,9 +16,9 @@ from apps.core.middleware import ip_cliente
 from apps.core.telegram import avisar, esc
 from apps.core.views import _arquivo
 
+from .temas import TEMAS, para_js, tema_da_epoca
 from .models import PONTOS_MAX, VERSAO_TERMOS, Cartao, EventoCartao, Solicitacao, tem_link_ou_contato
 
-VIDEO_PADRAO = "natal/natal-2027.mp4"
 T = EventoCartao.Tipo
 
 
@@ -26,8 +26,15 @@ def _limite(qs, campo, minutos, maximo):
     return qs.filter(**{f"{campo}__gte": timezone.now() - timedelta(minutes=minutos)}).count() >= maximo
 
 
-def _ranking(cartao=None):
-    return [{"nome": r["apelido"], "pontos": r["pontos"], "eu": bool(cartao and r["pk"] == cartao.pk)} for r in Cartao.ranking()]
+def _ranking(cartao):
+    return [{"nome": r["apelido"], "pontos": r["pontos"], "eu": r["pk"] == cartao.pk} for r in Cartao.ranking(cartao.tema)]
+
+
+def contexto_tema(tema):
+    """O cartão usa o próprio tema; o convite “mande também” usa o da época (ninguém manda Natal em janeiro)."""
+    t, envio = TEMAS[tema], TEMAS[tema_da_epoca()]
+    return {"tema": t, "envio": envio, "capa": static(t["capa"]), "imagem_link": static(t["link"]),
+            "dados_tema": {**para_js(t), "convite": envio["convite_visitante"]}}
 
 
 def _no_ar(token):
@@ -43,8 +50,8 @@ def cartao_publico(request, token):
         resp = render(request, "natal/fora_do_ar.html", {"cartao": c}, status=410)
     else:
         resp = render(request, "natal/cartao.html", {
-            "cartao": c, "mensagem": c.texto,
-            "video_url": c.video.arquivo.url if c.video else static(VIDEO_PADRAO),
+            **contexto_tema(c.tema), "cartao": c, "mensagem": c.texto,
+            "video_url": c.video.arquivo.url if c.video else static(TEMAS[c.tema]["video"]),
             "base_url": reverse("cartao_publico", args=[token]), "ranking": _ranking(c),
         })
     resp["X-Robots-Tag"] = "noindex, nofollow"
@@ -123,6 +130,7 @@ def enviar_semelhante(request, token):
     if not form.is_valid():
         return JsonResponse({"erro": next(iter(form.errors.values()))[0]}, status=400)
     c = form.save(commit=False)
+    c.tema = tema_da_epoca()
     c.publico, c.origem, c.ip, c.aceite_em, c.aceite_versao = True, origem, ip, timezone.now(), VERSAO_TERMOS
     c.save()
     EventoCartao.objects.create(cartao=origem, tipo=T.CRIOU, ip=ip)

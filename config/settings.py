@@ -243,7 +243,7 @@ UNFOLD = {
                 _link("Conversas no Telegram", "forum", "admin:crm_conversatelegram_changelist"),
             ]},
             {"title": "Relacionamento", "separator": True, "items": [
-                _link("Enviar cartão de Natal", "featured_seasonal_and_gifts", "admin:cartoes_cartao_enviar"),
+                _link("Enviar cartão", "featured_seasonal_and_gifts", "admin:cartoes_cartao_enviar"),
                 _link("Cartões enviados", "mark_email_read", "admin:cartoes_cartao_changelist"),
                 _link("Ranking do jogo", "trophy", "admin:cartoes_ranking_changelist"),
                 _link("Validade dos links", "event_available", "admin:cartoes_campanha_changelist"),

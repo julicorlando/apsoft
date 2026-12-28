@@ -1,5 +1,8 @@
 <div class="ct" id="ct" data-criar="{% url 'admin:cartoes_cartao_criar' %}" data-subir="{% url 'admin:cartoes_cartao_subir_video' %}">
   <form id="ct-form" autocomplete="off">{% csrf_token %}
+    <fieldset class="ct-tema"><legend>Tema do cartão</legend>
+      {% for t in temas %}<label><input type="radio" name="ct-tema" value="{{ t.id }}"{% if t.id == tema_inicial %} checked{% endif %}><span>{{ t.rotulo }}</span></label>{% endfor %}
+    </fieldset>
     <h2>Para quem é o cartão?</h2>
     <div class="ct-linha">
       <label for="ct-nome">Nome da pessoa</label>
@@ -28,7 +31,7 @@
     <div class="ct-linha">
       <label for="ct-video">Qual vídeo a pessoa vai ver</label>
       <select id="ct-video">
-        <option value="" data-url="{{ video_padrao }}">Natal e Ano Novo da ApSoft (24 s)</option>
+        <option value="" id="ct-padrao">Vídeo da ApSoft</option>
         {% for v in videos %}<option value="{{ v.pk }}" data-url="{{ v.arquivo.url }}">{{ v.titulo }}</option>{% endfor %}
       </select>
     </div>
@@ -48,6 +51,7 @@
 
   <div class="ct-previa">
     <h2>O que a pessoa recebe</h2>
-    <iframe id="ct-frame" src="{{ previa_url }}" title="Prévia do cartão" allow="autoplay"></iframe>
+    <iframe id="ct-frame" data-src="{{ previa_url }}" title="Prévia do cartão" allow="autoplay"></iframe>
   </div>
 </div>
+{{ temas_js|json_script:"ct-temas" }}

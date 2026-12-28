@@ -1,6 +1,7 @@
-/* Cartão de Natal: abertura, vídeo com o nome, mensagem e mini jogo */
+/* Cartões de Natal e de Ano Novo: abertura, vídeo com o nome, mensagem e mini jogo */
 {
 const $ = i => document.getElementById(i), corpo = document.body, previa = 'previa' in corpo.dataset;
+const TEMA = JSON.parse($('dados-tema').textContent), ANO = TEMA.id === 'ano';
 const todos = (s, t) => document.querySelectorAll(s).forEach(e => e.textContent = t);
 let nome = document.querySelector('[data-nome]').textContent;
 const evento = (dados, url) => {
@@ -10,7 +11,7 @@ const evento = (dados, url) => {
 
 /* ---------- vídeo: as falas acompanham o tempo do vídeo ---------- */
 const v = $('v'), fala = $('fala');
-const falasPadrao = [[.7, 5.2, 'Um presente para', () => nome], [9, 13.4, 'Feliz Natal,', () => nome + '!'], [15.6, 23.4, 'E um feliz 2027,', () => nome + '!']];
+const falasPadrao = TEMA.falas.map(([a, b, s, fim]) => [a, b, s, () => nome + fim]);
 // num vídeo próprio só o nome aparece, no começo; as outras falas são do vídeo da ApSoft
 let linhas = 'proprio' in corpo.dataset ? falasPadrao.slice(0, 1) : falasPadrao, atual = -1;
 function mostrarFala() {
@@ -44,9 +45,46 @@ const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const sorte = (a, b) => a + Math.random() * (b - a), CORES = ['#ffd34d', '#ff6b8b', '#6ff0e0', '#ff9a3d', '#ffffff'];
 let fase = 'parado', t = 0, pontos = 0, saco = 200, alvo = 200, itens = [], fogos = [], faiscas = [], avisos = [], prox = 0, ult = 0, teclas = {};
 const neve = Array.from({length: 50}, () => [sorte(0, W), sorte(0, H), sorte(1, 3), sorte(20, 50)]);
-let recorde = 0; try { recorde = +localStorage.getItem('natal-recorde') || 0; } catch {}
+let recorde = 0; try { recorde = +localStorage.getItem(TEMA.id + '-recorde') || 0; } catch {}
 
+// ---- tema Ano Novo: pular as sete ondas ----
+const CHAO = 512; let ondas = [], pulo = 0, vy = 0, puladas = 0, lancadas = 0, molhou = 0;
+function pular() { if (pulo <= 0) vy = 560; }
+function praia(tempo, noite) {
+  const q = x.createLinearGradient(0, 0, 0, 400); (noite ? ['#081a40', '#1a4a78', '#f09a7a'] : ['#062640', '#0f5876', '#67b9b4']).forEach((c, i) => q.addColorStop(i / 2, c)); x.fillStyle = q; x.fillRect(0, 0, W, 400);
+  x.fillStyle = '#fff'; neve.forEach(([a, b, s], i) => { x.globalAlpha = calmo ? .6 : .35 + .4 * Math.abs(Math.sin(tempo + i)); x.beginPath(); x.arc(a, b * .6, s * .5, 0, 7); x.fill(); }); x.globalAlpha = 1;
+  x.fillStyle = noite ? '#26365e' : '#0d4058'; x.beginPath(); x.moveTo(0, 400); x.lineTo(0, 366); x.bezierCurveTo(30, 360, 44, 306, 78, 306); x.bezierCurveTo(112, 306, 112, 366, 170, 376); x.lineTo(190, 400); x.fill(); x.beginPath(); x.moveTo(W, 400); x.lineTo(W, 350); x.bezierCurveTo(360, 348, 340, 374, 300, 380); x.lineTo(270, 400); x.fill();
+  x.fillStyle = '#0c5670'; x.fillRect(0, 398, W, 90); x.strokeStyle = 'rgba(210,248,246,.45)'; x.lineWidth = 2; for (let i = 0; i < 12; i++) { const y = 408 + i * 6.5, a = ((i * 97 - (calmo ? 0 : tempo * (14 + i * 3))) % 480 + 480) % 480 - 50; x.beginPath(); x.moveTo(a, y); x.quadraticCurveTo(a + 16, y - 4, a + 32 + i * 2, y); x.stroke(); }
+  x.fillStyle = '#e9fbf8'; x.fillRect(0, 484, W, 8); x.fillStyle = '#1b8391'; x.fillRect(0, 490, W, 34); x.fillStyle = '#d8ab7c'; x.fillRect(0, 522, W, 78); x.fillStyle = '#c4946a'; x.fillRect(0, 522, W, 7);
+}
+function pulador(tempo) {
+  const no = pulo > 0, k = no ? 0 : Math.sin(tempo * 11); x.save(); x.translate(104, CHAO + 8 - pulo); x.lineCap = 'round'; x.strokeStyle = '#a56d49'; x.lineWidth = 8;
+  x.beginPath(); if (no) { x.moveTo(-6, -34); x.lineTo(-15, -18); x.lineTo(-7, -8); x.moveTo(6, -34); x.lineTo(16, -20); x.lineTo(11, -8); } else { x.moveTo(-6, -34); x.lineTo(-6 - k * 7, 0); x.moveTo(6, -34); x.lineTo(6 + k * 7, 0); } x.stroke();
+  x.lineWidth = 7; x.beginPath(); for (const l of [-1, 1]) { x.moveTo(l * 12, -72); x.lineTo(l * 25, no ? -98 : -58 + l * k * 5); } x.stroke();
+  x.fillStyle = '#fffdf8'; x.beginPath(); x.moveTo(-14, -80); x.lineTo(14, -80); x.lineTo(16, -50); x.lineTo(16, -26); x.lineTo(-16, -26); x.lineTo(-16, -50); x.fill(); x.fillStyle = '#ffd34d'; x.fillRect(-16, -52, 32, 5);
+  x.fillStyle = '#a56d49'; x.beginPath(); x.arc(0, -94, 13, 0, 7); x.fill(); x.fillStyle = '#241715'; x.beginPath(); x.arc(-2, -98, 13, 2.7, 6.6); x.fill(); x.fillStyle = '#241715'; x.beginPath(); x.arc(6, -94, 1.8, 0, 7); x.fill();
+  if (molhou > 0) { x.fillStyle = '#9fe8ee'; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(Math.cos(i * 1.05) * 30, -50 + Math.sin(i * 1.05) * 34 - molhou * 14, 4, 0, 7); x.fill(); } } x.restore();
+}
+function onda(o) {
+  const h = o.h, T = 522 - h; x.save(); x.translate(o.x, 0);
+  x.fillStyle = o.ok === false ? '#5fb4bd' : '#1fa3b0'; x.beginPath(); x.moveTo(-72, 526); x.bezierCurveTo(-44, 522, -40, T, -4, T); x.bezierCurveTo(32, T, 34, 522, 72, 526); x.fill();
+  x.fillStyle = 'rgba(255,255,255,.22)'; x.beginPath(); x.moveTo(-44, 526); x.bezierCurveTo(-24, 520, -22, T + h * .45, -2, T + h * .45); x.bezierCurveTo(18, T + h * .45, 22, 520, 44, 526); x.fill();
+  x.fillStyle = '#f4fffd'; for (const [a, b, r] of [[-24, 11, 7], [-13, 3, 9], [0, 0, 10], [13, 4, 9], [24, 13, 7], [-58, h - 1, 5], [-46, h, 6], [48, h, 6], [60, h, 5]]) { x.beginPath(); x.arc(a, T + b, r, 0, 7); x.fill(); }
+  x.restore();
+}
+function faseOndas(dt, tempo) {
+  if (lancadas < 7 && (prox -= dt) <= 0) {
+    lancadas++; const v = 165 + lancadas * 17; ondas.push({x: W + 50, v, h: sorte(38, 50) + lancadas * 1.6, n: lancadas}); prox = 3.75;
+    itens.push({tipo: 'estrela', x: W + 50 + v * sorte(1.5, 2.1), y: CHAO - sorte(140, 185), v, g: 0});
+  }
+  vy -= 1250 * dt; pulo += vy * dt; if (pulo <= 0) { pulo = 0; vy = 0; } molhou = Math.max(0, molhou - dt);
+  for (const o of ondas) { o.x -= o.v * dt; if (o.ok === undefined && Math.abs(o.x - 104) < 24 && pulo < o.h * .62) { o.ok = false; molhou = .8; aviso(150, 400, 'Molhou!', '#a9f0f5'); } if (o.ok === undefined && o.x < 74) { o.ok = true; puladas++; soma(50, 130, 400); } }
+  for (const i of itens) { i.x -= i.v * dt; i.g += dt * 2; if (!i.fim && Math.hypot(i.x - 104, i.y - (CHAO - 60 - pulo)) < 48) { i.fim = true; soma(20, i.x, i.y - 14); explode(i.x, i.y, 10, 100); } }
+  ondas = ondas.filter(o => o.x > -60); itens = itens.filter(i => !i.fim && i.x > -30); itens.forEach(item); pulador(tempo); ondas.forEach(onda);
+  texto('Ondas puladas: ' + puladas + ' de 7', 200, 66, '700 18px Figtree,sans-serif', '#ffe89a');
+}
 function fundo(tempo, noite) {
+  if (ANO) return praia(tempo, noite);
   const q = x.createLinearGradient(0, 0, 0, H);
   (noite ? ['#180826', '#4a1248', '#b03a68'] : ['#3a0a24', '#8e1c3e', '#f78462']).forEach((c, i) => q.addColorStop(i / 2, c));
   x.fillStyle = q; x.fillRect(0, 0, W, H);
@@ -80,7 +118,10 @@ function quadro(agora) {
   x.setTransform(dpr, 0, 0, dpr, 0, 0);
   const noite = fase === 'virada' || fase === 'ano';
   fundo(agora / 1000, noite);
-  if (fase === 'natal') {
+  if (fase === 'natal' && ANO) {
+    faseOndas(dt, agora / 1000);
+    if (t >= T1) { fase = 'virada'; t = 0; itens = []; ondas = []; }
+  } else if (fase === 'natal') {
     if (teclas.ArrowLeft) alvo -= 420 * dt; if (teclas.ArrowRight) alvo += 420 * dt;
     alvo = Math.max(42, Math.min(W - 42, alvo)); saco += (alvo - saco) * Math.min(1, dt * 18);
     if ((prox -= dt) <= 0) { prox = sorte(.38, .7) - t * .007; const r = Math.random(), k = Math.floor(sorte(0, 4));
@@ -108,21 +149,21 @@ function quadro(agora) {
   if (fase !== 'parado' || faiscas.length) requestAnimationFrame(quadro);
 }
 function comecar() {
-  v.pause(); fase = 'natal'; t = pontos = 0; prox = .3; saco = alvo = 200; itens = []; fogos = []; faiscas = []; avisos = []; teclas = {};
+  v.pause(); fase = 'natal'; t = pontos = 0; prox = ANO ? .5 : .3; ondas = []; pulo = vy = puladas = lancadas = molhou = 0; saco = alvo = 200; itens = []; fogos = []; faiscas = []; avisos = []; teclas = {};
   $('painel-jogo').hidden = true; corpo.classList.add('jogando'); g.scrollIntoView({block: 'center'}); g.focus({preventScroll: true});
   $('entrar').hidden = true; evento({tipo: 'comecou'});
   ult = performance.now(); requestAnimationFrame(quadro);
 }
 function fim() {
   fase = 'parado'; corpo.classList.remove('jogando'); fogos = []; for (let i = 0; i < 4; i++) explode(sorte(60, 340), sorte(100, 330), 30, 170);
-  const novo = pontos > recorde; if (novo) { recorde = pontos; try { localStorage.setItem('natal-recorde', recorde); } catch {} }
+  const novo = pontos > recorde; if (novo) { recorde = pontos; try { localStorage.setItem(TEMA.id + '-recorde', recorde); } catch {} }
   const salvo = evento({tipo: 'jogou', pontos});
   setTimeout(async () => {
     await salvo;
     $('jt').textContent = pontos + ' pontos!'; $('regras').hidden = true; $('jr').hidden = false;
     $('jr').textContent = (novo ? 'É o seu novo recorde.' : 'Seu recorde é ' + recorde + '.') + '\nFeliz 2027, ' + nome + '!';
     $('jogar').textContent = 'Jogar de novo'; $('desafiar').hidden = previa;
-    $('desafiar').href = 'https://wa.me/?text=' + encodeURIComponent(`Fiz ${pontos} pontos no jogo de Natal! Consegue passar? Feliz 2027! 🎆 (cartão da apsoft.dev.br)`);
+    $('desafiar').href = 'https://wa.me/?text=' + encodeURIComponent(TEMA.desafio.replace('{pontos}', pontos));
     $('painel-jogo').hidden = false;
     if (ranking.some(r => r.eu)) lerRanking(); else if (pontos > 0) { $('entrar').hidden = false; if (!$('apelido').value) $('apelido').value = nome.split(' ')[0].slice(0, 20); }
   }, 1300);
@@ -131,7 +172,8 @@ $('jogar').onclick = comecar;
 const pos = e => { const r = g.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
 g.addEventListener('pointerdown', e => {
   const [a, b] = pos(e);
-  if (fase === 'natal') { alvo = a; try { g.setPointerCapture(e.pointerId); } catch {} }
+  if (fase === 'natal' && ANO) pular();
+  else if (fase === 'natal') { alvo = a; try { g.setPointerCapture(e.pointerId); } catch {} }
   if (fase === 'ano') { let m = null, d = 52; for (const q of fogos) { const k = Math.hypot(q.x - a, q.y - b); if (!q.fim && k < d) { d = k; m = q; } } if (m) estoura(m); }
 });
 g.addEventListener('pointermove', e => { if (fase === 'natal') alvo = pos(e)[0]; });
@@ -139,11 +181,12 @@ g.addEventListener('keydown', e => {
   if (fase === 'parado') return;
   if (['ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
   teclas[e.key] = true;
+  if (ANO && fase === 'natal' && (e.key === ' ' || e.key === 'ArrowUp')) { e.preventDefault(); pular(); }
   if (e.key === ' ' && fase === 'ano' && !e.repeat) { const q = fogos.filter(f => !f.fim).sort((a, b) => a.y - b.y)[0]; if (q) estoura(q); }
 });
 addEventListener('keyup', e => teclas[e.key] = false);
 addEventListener('blur', () => teclas = {});
-x.setTransform(dpr, 0, 0, dpr, 0, 0); fundo(0, false); desenhaSaco();
+x.setTransform(dpr, 0, 0, dpr, 0, 0); fundo(0, false); if (ANO) { onda({x: 230, h: 48}); pulo = 74; pulador(0); pulo = 0; } else desenhaSaco();
 
 $('desafiar').addEventListener('click', () => evento({tipo: 'compartilhou', canal: 'pontuacao'}));
 
@@ -184,7 +227,7 @@ $('novo').onsubmit = async e => {
     const r = await fetch(corpo.dataset.base + 'enviar', {method: 'POST', body: new URLSearchParams(d)}), j = await r.json();
     if (!r.ok) throw new Error(j.erro);
     novo = j; $('p-ver').href = j.link; $('novo').hidden = true; $('pronto').hidden = false;
-    $('p-zap').href = 'https://wa.me/?text=' + encodeURIComponent(`🎄 ${para}, fiz um cartão de Natal para você! Tem um vídeo, uma mensagem e um jogo. Abra aqui:\n${j.link}`);
+    $('p-zap').href = 'https://wa.me/?text=' + encodeURIComponent(TEMA.convite.replace('{nome}', () => para) + '\n' + j.link);
     evento({tipo: 'compartilhou', canal: 'whatsapp'}, j.evento); location.href = $('p-zap').href;
   } catch (err) { $('n-aviso').textContent = err instanceof SyntaxError || err instanceof TypeError ? 'Sem conexão agora. Tente de novo.' : err.message; }
   $('n-criar').disabled = false;

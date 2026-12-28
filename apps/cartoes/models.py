@@ -11,8 +11,10 @@ from django.utils import timezone
 
 from apps.core.models import Singleton
 
+from .temas import TEMAS
+
 # Mude a versão sempre que alterar os Termos ou a Política: ela fica gravada no aceite.
-VERSAO_TERMOS = "2026-12-24"
+VERSAO_TERMOS = "2026-12-28"
 PONTOS_MAX = 2000
 
 _LINK = re.compile(r"https?:|www\.|@|\b[\w-]+\.(com|net|org|br|app|link|me|ly|io|xyz|site|online|info|shop|store|gg)\b|(\d[\s().-]*){7,}", re.I)
@@ -64,11 +66,12 @@ class VideoCartao(models.Model):
 
 class Cartao(models.Model):
     token = models.CharField(max_length=20, unique=True, default=novo_token, editable=False)
+    tema = models.CharField(max_length=10, default="natal", choices=[(k, v["rotulo"]) for k, v in TEMAS.items()])
     nome = models.CharField("para", max_length=60)
     remetente = models.CharField("de", max_length=60, default="ApSoft")
     mensagem = models.TextField(max_length=1200, help_text="Use {nome} onde o nome da pessoa deve aparecer.")
     video = models.ForeignKey(VideoCartao, null=True, blank=True, on_delete=models.SET_NULL, verbose_name="vídeo",
-                              help_text="Vazio = vídeo de Natal e Ano Novo da ApSoft.")
+                              help_text="Vazio = vídeo da ApSoft para o tema do cartão.")
     criado_em = models.DateTimeField("criado em", auto_now_add=True)
     aberto_em = models.DateTimeField("aberto em", null=True, blank=True, editable=False)
     pontos = models.PositiveIntegerField("recorde no jogo", null=True, blank=True, editable=False)
@@ -110,9 +113,9 @@ class Cartao(models.Model):
         return settings.SITE_URL + reverse("cartao_publico", args=[self.token], urlconf="config.urls_site")
 
     @classmethod
-    def ranking(cls, n=10):
+    def ranking(cls, tema, n=10):
         """Só nome e pontos: nada aqui identifica o cartão ou o contato da pessoa."""
-        return list(cls.objects.filter(bloqueado=False, pontos__gt=0).exclude(apelido="")
+        return list(cls.objects.filter(tema=tema, bloqueado=False, pontos__gt=0).exclude(apelido="")
                     .order_by("-pontos", "ranking_em").values("pk", "apelido", "pontos")[:n])
 
 

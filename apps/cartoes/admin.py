@@ -17,13 +17,14 @@ from unfold.decorators import display
 from apps.core.admin import SingletonAdmin
 
 from .models import Campanha, Cartao, EventoCartao, Ranking, Solicitacao, VideoCartao
-from .views import VIDEO_PADRAO
+from .temas import TEMAS, tema_da_epoca
+from .views import contexto_tema
 
 
 class CartaoForm(forms.ModelForm):
     class Meta:
         model = Cartao
-        fields = ["nome", "remetente", "mensagem", "video"]
+        fields = ["tema", "nome", "remetente", "mensagem", "video"]
 
 
 class VideoForm(forms.ModelForm):
@@ -43,8 +44,8 @@ class VideoCartaoAdmin(ModelAdmin):
 
 @admin.register(Cartao)
 class CartaoAdmin(ModelAdmin):
-    list_display = ["nome", "remetente", "quem", "criado_em", "situacao", "aberturas", "compartilhamentos", "pontos", "apelido", "abrir"]
-    list_filter = ["publico", "bloqueado", "criado_em"]
+    list_display = ["nome", "tema", "remetente", "quem", "criado_em", "situacao", "aberturas", "compartilhamentos", "pontos", "apelido", "abrir"]
+    list_filter = ["tema", "publico", "bloqueado", "criado_em"]
     search_fields = ["nome", "remetente", "token", "apelido"]
     readonly_fields = ["abrir", "aberto_em", "pontos", "publico", "origem", "aceite_em", "aceite_versao", "ip"]
     actions = ["tirar_do_ar", "voltar_ao_ar", "reativar", "tirar_do_ranking"]
@@ -110,8 +111,9 @@ class CartaoAdmin(ModelAdmin):
     def enviar(self, request):
         self._exigir(request)
         return render(request, "admin/cartoes/enviar.html", {
-            **self.admin_site.each_context(request), "title": "Enviar cartão de Natal",
-            "videos": VideoCartao.objects.all(), "campanha": Campanha.atual(), "hoje": timezone.localdate(), "video_padrao": static(VIDEO_PADRAO),
+            **self.admin_site.each_context(request), "title": "Enviar cartão", "temas": TEMAS.values(), "tema_inicial": tema_da_epoca(),
+            "temas_js": {k: {"modelos": t["modelos"], "convite": t["convite"], "video": static(t["video"]), "rotulo": t["video_rotulo"]} for k, t in TEMAS.items()},
+            "videos": VideoCartao.objects.all(), "campanha": Campanha.atual(), "hoje": timezone.localdate(),
             "previa_url": reverse("admin:cartoes_cartao_previa"),
         })
 
@@ -121,9 +123,11 @@ class CartaoAdmin(ModelAdmin):
 
     def previa(self, request):
         self._exigir(request)
+        tema = request.GET.get("tema") if request.GET.get("tema") in TEMAS else "natal"
         return render(request, "natal/cartao.html", {
+            **contexto_tema(tema),
             "cartao": Cartao(nome="Maria", remetente="ApSoft"), "mensagem": "", "previa": True,
-            "video_url": static(VIDEO_PADRAO), "base_url": "", "ranking": [],
+            "video_url": static(TEMAS[tema]["video"]), "base_url": "", "ranking": [],
         })
 
     def criar(self, request):
@@ -179,7 +183,8 @@ class CampanhaAdmin(SingletonAdmin):
 class RankingAdmin(ModelAdmin):
     """Continua visível depois que os links expiram."""
 
-    list_display = ["apelido", "pontos", "nome", "ranking_em", "ver"]
+    list_filter = ["tema"]
+    list_display = ["apelido", "pontos", "tema", "nome", "ranking_em", "ver"]
     list_display_links = None
     search_fields = ["apelido", "nome"]
 

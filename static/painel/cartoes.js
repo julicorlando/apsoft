@@ -1,15 +1,20 @@
 /* Envio de cartões pelo painel */
 {
 const $ = i => document.getElementById(i), ct = $('ct'), DEMO = 'demo' in ct.dataset;
-const MODELOS = {
-  amigo: '{nome}, que o seu Natal seja leve, com abraço apertado e gente querida por perto.\n\nE que 2027 chegue com saúde, bons motivos para comemorar e tempo para a gente se encontrar mais.',
-  familia: '{nome}, ter você na minha vida já é presente o ano inteiro.\n\nQue a nossa mesa esteja sempre cheia, de comida e de gente. Feliz Natal e um 2027 de muita saúde para todos nós.',
-  cliente: '{nome}, obrigado pela confiança em 2026.\n\nDesejo a você e à sua equipe um Natal de descanso e alegria, e um 2027 de portas abertas e bons projetos. Conte com a gente.',
-};
-const CONVITE = '🎄 {nome}, preparei um cartão de Natal para você! Tem um vídeo, uma mensagem e um jogo. Abra aqui:';
-const campos = {msg: $('ct-msg'), de: $('ct-de'), convite: $('ct-convite')}, CHAVE = 'apsoft-cartao', FILA = 'apsoft-cartao-fila';
-campos.msg.value = MODELOS.amigo; campos.convite.value = CONVITE;
-try { const s = JSON.parse(localStorage.getItem(CHAVE)) || {}; for (const k in campos) if (s[k]) campos[k].value = s[k]; } catch {}
+const TEMAS = JSON.parse($('ct-temas').textContent);
+const campos = {msg: $('ct-msg'), de: $('ct-de'), convite: $('ct-convite')}, FILA = 'apsoft-cartao-fila';
+const tema = () => ct.querySelector('[name=ct-tema]:checked').value;
+// cada tema guarda o próprio rascunho; a assinatura vale para os dois
+const chave = () => 'apsoft-cartao' + (tema() === 'natal' ? '' : '-' + tema());
+function carregarTema() {
+  const T = TEMAS[tema()]; campos.msg.value = T.modelos.amigo; campos.convite.value = T.convite;
+  try {
+    const s = JSON.parse(localStorage.getItem(chave())) || {}, de = s.de || (JSON.parse(localStorage.getItem('apsoft-cartao')) || {}).de;
+    if (s.msg) campos.msg.value = s.msg; if (s.convite) campos.convite.value = s.convite; if (de) campos.de.value = de;
+  } catch {}
+  $('ct-padrao').textContent = T.rotulo; $('ct-padrao').dataset.url = T.video;
+  const f = $('ct-frame'); f.src = DEMO ? f.dataset.src.replace('.html', '-' + tema() + '.html') : f.dataset.src + '?tema=' + tema();
+}
 let fila = []; try { fila = JSON.parse(sessionStorage.getItem(FILA)) || []; } catch {}
 let atual = fila.findIndex(p => !p.foi);
 
@@ -21,12 +26,13 @@ function previa() {
   const n = $('ct-nome').value.trim() || 'Maria', o = $('ct-video').selectedOptions[0];
   $('ct-frame').contentWindow?.postMessage({tipo: 'cartao', nome: n, de: campos.de.value.trim() || 'ApSoft', mensagem: comNome(campos.msg.value, n), video: o.dataset.url, proprio: !!o.value}, '*');
 }
-function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(Object.fromEntries(Object.entries(campos).map(([k, e]) => [k, e.value])))); } catch {} }
-$('ct-form').addEventListener('input', () => { salvar(); previa(); });
+function salvar() { try { localStorage.setItem(chave(), JSON.stringify(Object.fromEntries(Object.entries(campos).map(([k, e]) => [k, e.value])))); } catch {} }
+ct.querySelectorAll('[name=ct-tema]').forEach(r => r.addEventListener('change', carregarTema));
+$('ct-form').addEventListener('input', e => { if (e.target.name === 'ct-tema') return; salvar(); previa(); });
 $('ct-video').addEventListener('change', previa);
 addEventListener('message', e => { if (e.source === $('ct-frame').contentWindow && e.data?.tipo === 'cartao-pronto') previa(); });
 $('ct-frame').addEventListener('load', previa);
-ct.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { campos.msg.value = MODELOS[b.dataset.m]; salvar(); previa(); });
+ct.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { campos.msg.value = TEMAS[tema()].modelos[b.dataset.m]; salvar(); previa(); });
 
 /* contatos: o seletor da agenda existe no Chrome do Android */
 function numero(t) {
@@ -72,7 +78,7 @@ $('ct-form').addEventListener('submit', async e => {
   try {
     if (DEMO) aviso(`Prévia: nada foi enviado. No painel, o WhatsApp abriria ${pessoa ? 'na conversa com ' + pessoa.nome : 'com a sua lista de contatos'} e esta mensagem: “${comNome(campos.convite.value, n)} (link do cartão)”`);
     else {
-      const d = new URLSearchParams({nome: n, remetente: campos.de.value.trim(), mensagem: campos.msg.value, video: $('ct-video').value});
+      const d = new URLSearchParams({tema: tema(), nome: n, remetente: campos.de.value.trim(), mensagem: campos.msg.value, video: $('ct-video').value});
       const {link} = await pedir(ct.dataset.criar, d);
       const zap = 'https://wa.me/' + (pessoa?.tel || '') + '?text=' + encodeURIComponent(comNome(campos.convite.value, n) + '\n' + link);
       setTimeout(() => { location.href = zap; }, 0);
@@ -99,5 +105,5 @@ $('ct-arquivo').onchange = () => {
   x.onerror = () => fim('A conexão caiu durante o envio do vídeo. Tente de novo.');
   x.open('POST', ct.dataset.subir); x.setRequestHeader('X-CSRFToken', csrf()); x.send(d);
 };
-verFila(); if (atual >= 0) usar();
+carregarTema(); verFila(); if (atual >= 0) usar();
 }

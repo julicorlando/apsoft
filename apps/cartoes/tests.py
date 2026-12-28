@@ -22,7 +22,7 @@ class CartoesTest(TestCase):
         self.adm.force_login(User.objects.create_superuser("admin", "a@a.com", "senha-forte-123"))
 
     def criar(self, **k):
-        return self.adm.post("/cartoes/cartao/criar/", {"nome": "Zé <b>", "remetente": "Júlio", "mensagem": "Oi, {nome}!", "video": "", **k})
+        return self.adm.post("/cartoes/cartao/criar/", {"tema": "natal", "nome": "Zé <b>", "remetente": "Júlio", "mensagem": "Oi, {nome}!", "video": "", **k})
 
     def test_fluxo(self):
         for u in ["enviar/", "previa/", ""]:
@@ -146,3 +146,24 @@ class CartoesTest(TestCase):
         self.adm.post("/cartoes/cartao/", {"action": "reativar", "_selected_action": [c.pk]})
         c.refresh_from_db()
         self.assertEqual(c.valido_ate, timezone.localdate() + timedelta(days=15))
+
+    def test_temas(self):
+        from datetime import date
+        from unittest import mock
+        for t in ("natal", "ano"):
+            self.assertContains(self.adm.get(f"/cartoes/cartao/previa/?tema={t}"), f"tema-{t}")
+        self.assertEqual(self.criar(tema="ano").status_code, 200)
+        self.assertEqual(self.criar(tema="pascoa").status_code, 400)
+        c = Cartao.objects.get()
+        html = self.site.get(f"/natal/{c.token}/").content.decode()
+        self.assertIn("ano-novo-2027", html); self.assertIn("um cartão de Ano Novo para você", html)
+        self.assertNotIn("natal-2027.mp4", html)
+        n, un = self.novo(apelido="Duda", pontos=900)
+        Cartao.objects.filter(pk=c.pk).update(apelido="Leo", pontos=100)
+        nomes = lambda u: [r["nome"] for r in self.site.get(u + "ranking").json()["ranking"]]
+        self.assertEqual(nomes(un), ["Duda"]); self.assertEqual(nomes(f"/natal/{c.token}/"), ["Leo"])
+        # quem recebeu um cartão de Natal e envia depois do dia 26 manda o de Ano Novo
+        for dia, tema in [(date(2026, 12, 24), "natal"), (date(2026, 12, 28), "ano"), (date(2027, 1, 2), "ano")]:
+            with mock.patch("apps.cartoes.temas.timezone.localdate", return_value=dia):
+                self.site.post(un + "enviar", {"nome": "Rita", "remetente": "Bia", "mensagem": "Oi", "aceite": "on"})
+            self.assertEqual(Cartao.objects.filter(publico=True).order_by("-pk").first().tema, tema)
