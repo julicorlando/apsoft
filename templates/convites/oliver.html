@@ -1,0 +1,123 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chá de Fraldas do Oliver</title>
+<meta name="description" content="Sábado, 23 de janeiro, às 14h, no espaço da família em Chã do Meio. Confirme sua presença!">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#BFE0FB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chá de Fraldas do Oliver">
+<meta property="og:description" content="{% if fralda %}Sugestão de presente: fralda {{ fralda }}. {% endif %}Sábado, 23 de janeiro, às 14h. Toque para abrir e confirmar sua presença.">
+<meta property="og:url" content="{{ link }}">
+<meta property="og:image" content="{{ site }}{% static capa %}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{% static 'convites/oliver/rosto.webp' %}">
+<link rel="stylesheet" href="{% static 'convites/oliver/convite.css' %}">
+<script>document.documentElement.classList.add('js','fechado')</script>
+</head>
+<body>
+<button id="abertura" type="button" aria-label="Abrir o convite">
+  <span class="env-caixa">
+    <span class="env">
+      <svg viewBox="0 0 350 250" aria-hidden="true">
+        <rect x="2" y="2" width="346" height="246" rx="16" fill="#D3E9FC" stroke="#5FA9E6" stroke-width="4"/>
+        <path d="M4 240 L140 122 M346 240 L210 122" stroke="#5FA9E6" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <g class="aba"><path d="M14 3 H336 Q350 6 340 18 L192 140 Q175 153 158 140 L10 18 Q0 6 14 3Z" fill="#F1F8FF" stroke="#5FA9E6" stroke-width="4" stroke-linejoin="round"/></g>
+      </svg>
+      <svg class="selo" viewBox="0 0 50 46" aria-hidden="true"><path d="M25 43C9 31 3 23 3 14.500A11 11 0 0 1 25 10a11 11 0 0 1 22 4.500C47 23 41 31 25 43Z" fill="#F0BC6B" stroke="#C98F3C" stroke-width="2.500" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="env-txt"><b>Um convite para você</b>Toque para abrir</span>
+  </span>
+</button>
+
+<button id="som" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Tocar música</span></button>
+
+<div class="fundo">
+<header>
+  <div class="barra"><svg class="onda" viewBox="0 0 1024 60" preserveAspectRatio="none" aria-hidden="true">
+    <defs><pattern id="x" width="28" height="28" patternUnits="userSpaceOnUse"><rect width="28" height="28" fill="#fff"/><path d="M0 0h28v14H0zM0 0h14v28H0z" fill="#78B8F0" opacity=".4"/></pattern></defs>
+    <path d="M0 0H1024V38C900 70 760 0 512 14S180 78 0 34Z" fill="#D9ECFC"/><path d="M0 34C180 78 264 28 512 14S900 70 1024 38" fill="none" stroke="#5FA9E6" stroke-width="3" stroke-dasharray="12 8" vector-effect="non-scaling-stroke"/></svg></div>
+  <h1 class="vh">Chá de Fraldas do Oliver</h1>
+  <div class="palco" aria-hidden="true">
+    <div class="p nuv" style="--x:-20;--y:215;--w:235"><img src="{% static 'convites/oliver/nuvem2.webp' %}" alt=""></div>
+    <div class="p nuv" style="--x:700;--y:20;--w:110;animation-duration:9s"><img src="{% static 'convites/oliver/nuvem3.webp' %}" alt=""></div>
+    <img class="p est" style="--x:184;--y:115;--w:62" src="{% static 'convites/oliver/estrela_o.webp' %}" alt="">
+    <img class="p est" style="--x:85;--y:150;--w:50;--d:.8s" src="{% static 'convites/oliver/estrela_a.webp' %}" alt="">
+    <img class="p est" style="--x:237;--y:32;--w:46;--d:1.5s" src="{% static 'convites/oliver/estrela_a.webp' %}" alt="">
+    <img class="p est" style="--x:40;--y:485;--w:48;--d:2.1s" src="{% static 'convites/oliver/estrela_o.webp' %}" alt="">
+    <img class="p est" style="--x:940;--y:500;--w:52;--d:.4s" src="{% static 'convites/oliver/estrela_o.webp' %}" alt="">
+    <img class="p est" style="--x:925;--y:610;--w:44;--d:1.2s" src="{% static 'convites/oliver/estrela_a.webp' %}" alt="">
+    <img class="p est" style="--x:50;--y:640;--w:44;--d:1.8s" src="{% static 'convites/oliver/estrela_a.webp' %}" alt="">
+    <div class="p chega" style="--x:749;--y:95;--w:255"><img class="balao" src="{% static 'convites/oliver/balao.webp' %}" alt=""></div>
+    <div class="camada sobe"><div class="urso-g">
+      <img class="p" style="--x:262;--y:40;--w:466" src="{% static 'convites/oliver/urso.webp' %}" alt="">
+      <i class="p palp" style="--x:425;--y:209;--w:36"></i><i class="p palp" style="--x:550;--y:226;--w:36"></i>
+    </div></div>
+    <div class="camada cresce"><img class="p" style="--x:110;--y:370;--w:802" src="{% static 'convites/oliver/titulo.webp' %}" alt=""></div>
+    <div class="camada segura"><div class="urso-g"><img class="p" style="--x:262;--y:40;--w:466" src="{% static 'convites/oliver/patas.webp' %}" alt=""></div></div>
+  </div>
+</header>
+
+<main>
+  <p class="frase surge">Estamos na espera do nosso segundo amor, e gostaríamos de compartilhar esse momento com você.</p>
+  <div class="div" aria-hidden="true"><svg class="cor" viewBox="0 0 50 46" aria-hidden="true"><path d="M25 43C9 31 3 23 3 14.500A11 11 0 0 1 25 10a11 11 0 0 1 22 4.500C47 23 41 31 25 43Z" fill="#F0BC6B" stroke="#C98F3C" stroke-width="2.500" stroke-linejoin="round"/></svg></div>
+
+  <ul class="info surge">
+    <li><svg viewBox="0 0 80 80" fill="none" stroke="#07255A" stroke-width="6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="72" height="64" rx="9"/><path d="M4 32H76M22 4v14M58 4v14" stroke-linecap="round"/><path d="M20 46h8M36 46h8M52 46h8M20 60h8M36 60h8M52 60h8" stroke-width="8"/></svg>
+      <span>Sábado, <b>23 de janeiro</b><br>às <b>14h</b><br><a class="liga" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ch%C3%A1%20de%20Fraldas%20do%20Oliver&amp;dates=20270123T170000Z/20270123T200000Z&amp;location=Espa%C3%A7o%20da%20fam%C3%ADlia%2C%20Ch%C3%A3%20do%20Meio">Adicionar à agenda</a></span></li>
+    <li><svg viewBox="0 0 80 80" fill="none" stroke="#07255A" stroke-width="6.5" stroke-linejoin="round" aria-hidden="true"><path d="M40 77C26 58 12 46 12 31a28 28 0 0 1 56 0c0 15-14 27-28 46Z"/><circle cx="40" cy="31" r="9"/></svg>
+      <span>No espaço da família<br>em Chã do Meio{% if convite.mapa_url %}<br><a class="liga" target="_blank" rel="noopener" href="{{ convite.mapa_url }}">Como chegar</a>{% endif %}</span></li>
+  </ul>
+
+  <section class="surge" style="margin-top:34px" aria-labelledby="t-cont">
+    <h2 id="t-cont" style="font-size:1.3rem">Faltam só</h2>
+    <div class="cont" id="cont" role="timer"><div><b data-u="d">–</b>dias</div><div><b data-u="h">–</b>horas</div><div><b data-u="m">–</b>min</div><div><b data-u="s">–</b>seg</div></div>
+  </section>
+
+  <div class="div" aria-hidden="true"><svg class="cor" viewBox="0 0 50 46" aria-hidden="true"><path d="M25 43C9 31 3 23 3 14.500A11 11 0 0 1 25 10a11 11 0 0 1 22 4.500C47 23 41 31 25 43Z" fill="#F0BC6B" stroke="#C98F3C" stroke-width="2.500" stroke-linejoin="round"/></svg></div>
+  <div class="surge">
+    <div class="pilula pres"><img src="{% static 'convites/oliver/presente.webp' %}" alt=""><p>Sugestão de presente<b id="fralda">fralda {% if fralda %}{{ fralda }}{% else %}P, M ou G{% endif %}</b></p></div>
+    <p class="pilula mimo">Um mimo para Oliver é bem-vindo, mas opcional.</p>
+  </div>
+
+  <section class="ficha surge" id="confirmar" data-convite="{{ convite.slug }}" data-fralda="{{ fralda }}" data-envio="{% url 'convite_confirmar' convite.slug %}" aria-live="polite">
+    <form id="form" novalidate>
+      <h2>Confirme sua presença</h2>
+      <p class="sub">Assim preparamos tudo com carinho.</p>
+      <div class="campo" id="c-nome"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="name" maxlength="80" required placeholder="Nome e sobrenome"><p class="msg-erro" id="e-nome" hidden>Escreva seu nome para confirmar.</p></div>
+      <fieldset class="campo"><legend>Você vai?</legend><div class="opcoes">
+        <label><input type="radio" name="vai" value="sim" checked>Sim, eu vou!</label>
+        <label><input type="radio" name="vai" value="nao">Não posso ir</label></div></fieldset>
+      <fieldset class="campo" id="c-qtd"><legend>Quantas pessoas, com você?</legend><div class="qtd">
+        <div class="passo" data-min="1" data-n="adultos"><span>Adultos</span><div><button type="button" aria-label="Menos adultos">−</button><output>1</output><button type="button" aria-label="Mais adultos">+</button></div></div>
+        <div class="passo" data-min="0" data-n="criancas"><span>Crianças</span><div><button type="button" aria-label="Menos crianças">−</button><output>0</output><button type="button" aria-label="Mais crianças">+</button></div></div></div></fieldset>
+      <div class="campo"><label for="fone">WhatsApp <small>(opcional)</small></label><input type="tel" id="fone" name="fone" autocomplete="tel-national" inputmode="numeric" maxlength="15" placeholder="(81) 90000-0000"></div>
+      <div class="campo"><label for="recado">Recado para a família <small>(opcional)</small></label><textarea id="recado" name="recado" maxlength="400" placeholder="Escreva uma mensagem carinhosa"></textarea></div>
+      <input class="isca" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="msg-erro" id="falha" role="alert" style="margin-bottom:12px" hidden></p>
+      <button class="btn">Confirmar presença</button>
+      <p class="papais">Se preferir, confirme direto com os papais.</p>
+      <p class="privado">Seus dados servem só para organizar o chá.</p>
+    </form>
+    <div class="ok" id="ok" tabindex="-1" hidden>
+      <img src="{% static 'convites/oliver/rosto.webp' %}" alt=""><h2 id="ok-t"></h2><p id="ok-p"></p><p class="resumo" id="ok-r"></p>
+      <button class="volta" type="button" id="mudar">Mudar minha resposta</button>
+    </div>
+  </section>
+</main>
+<img class="deco nuv" style="left:-34px;top:62%;width:120px" src="{% static 'convites/oliver/nuvem1.webp' %}" alt=""><img class="deco nuv" style="right:-30px;top:47%;width:110px" src="{% static 'convites/oliver/nuvem2.webp' %}" alt="">
+<div class="estrada" aria-hidden="true"><div class="faixa"></div><div class="carro"><img src="{% static 'convites/oliver/carro.webp' %}" alt=""></div></div>
+</div>
+
+<footer>
+  <a class="dev" href="https://apsoft.dev.br" target="_blank" rel="noopener"><span>Desenvolvido por</span>
+    <svg viewBox="0 0 274 96" role="img" aria-label="ApSoft"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C5CFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient></defs><rect x="4" y="4" width="88" height="88" rx="24" fill="url(#g)"/><path d="M30 70 L48 24 L66 70" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 54 H58" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="72" cy="26" r="6" fill="#0B1020"/><text x="108" y="64" font-family="Grotesk,'Space Grotesk',Arial,sans-serif" font-size="50" font-weight="700" fill="#F5F7FF" letter-spacing="-1">Ap<tspan fill="url(#g)">Soft</tspan></text></svg></a>
+  <div class="crie"><h2>Gostou deste convite?</h2><p>A ApSoft faz um para a sua festa, com confirmação de presença.</p><a href="https://apsoft.dev.br/#contato" target="_blank" rel="noopener">Crie o seu</a></div>
+</footer>
+
+<script src="{% static 'convites/oliver/convite.js' %}"></script>
+</body></html>
