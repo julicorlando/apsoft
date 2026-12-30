@@ -13,6 +13,7 @@ urlpatterns = [
     path("privacidade/", cartoes.privacidade, name="privacidade"),
     path("termos/", cartoes.termos, name="termos"),
     path("natal/", include("apps.cartoes.urls")),
+    path("convite/", include("apps.convites.urls")),
     path("api/apblock/", include("apps.apblock.urls")),
     path("robots.txt", core.robots, name="robots"),
     path("sitemap.xml", sitemap, {"sitemaps": SITEMAPS}, name="sitemap"),

@@ -69,6 +69,7 @@ INSTALLED_APPS = [
     "apps.talentos",
     "apps.cartoes",
     "apps.apblock",
+    "apps.convites",
 ]
 
 MIDDLEWARE = [
@@ -252,6 +253,10 @@ UNFOLD = {
                 _link("Pedidos e denúncias", "shield_person", "admin:cartoes_solicitacao_changelist"),
                 _link("Registro LGPD", "policy", "admin:cartoes_cartao_lgpd"),
                 _link("Vídeos dos cartões", "movie", "admin:cartoes_videocartao_changelist"),
+            ]},
+            {"title": "Convites", "separator": True, "items": [
+                _link("Convites e links", "celebration", "admin:convites_convite_changelist"),
+                _link("Confirmações de presença", "how_to_reg", "admin:convites_confirmacao_changelist"),
             ]},
             {"title": "ApBlock", "separator": True, "items": [
                 _link("Números que ligaram", "phone_disabled", "admin:apblock_numero_changelist"),
